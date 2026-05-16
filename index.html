@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departamento de Mídia — Assembly of God Ireland Ministry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:       #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark:  #8B6914;
+    --gold-glow:  rgba(201,168,76,0.15);
+    --navy:       #0D1B2A;
+    --navy-mid:   #132235;
+    --navy-card:  #1A2840;
+    --navy-light: #1E3050;
+    --white:      #F5F0E8;
+    --muted:      #7A8BA0;
+    --border:     rgba(201,168,76,0.18);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════════════
+     NAV
+  ═══════════════════════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-brand img {
+    height: 36px; width: auto;
+  }
+  .nav-brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+  .nav-brand-text span {
+    display: block;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); background: var(--gold-glow); }
+  .nav-lang {
+    display: flex; align-items: center; gap: 6px;
+    border-left: 1px solid var(--border);
+    padding-left: 16px;
+    margin-left: 8px;
+  }
+  .lang-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 3px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    color: var(--gold);
+    border-color: var(--border);
+    background: var(--gold-glow);
+  }
+
+  /* ═══════════════════════════════════
+     HERO
+  ═══════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 70%, rgba(30,80,140,0.18) 0%, transparent 55%),
+      linear-gradient(180deg, #0D1B2A 0%, #0A1520 100%);
+  }
+  /* Subtle grid */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  /* Diagonal accent line */
+  .hero-accent {
+    position: absolute;
+    top: 0; right: 20%;
+    width: 1px; height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,0.12), transparent);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 900px;
+    text-align: center;
+  }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-chip::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero-logo {
+    width: 120px; height: 120px;
+    object-fit: contain;
+    margin: 0 auto 32px;
+    display: block;
+    filter: drop-shadow(0 8px 40px rgba(201,168,76,0.25));
+    animation: fadeUp 0.8s ease 0.05s both;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+  .hero-verse {
+    display: inline-block;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-style: italic;
+    color: rgba(245,240,232,0.7);
+    font-size: 15px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-verse strong {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.25s both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    align-self: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ═══════════════════════════════════
+     SECTIONS
+  ═══════════════════════════════════ */
+  section {
+    padding: 100px 40px;
+  }
+  .container {
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+  }
+  .gold-line {
+    width: 56px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin-bottom: 20px;
+    border-radius: 2px;
+  }
+
+  /* ═══════════════════════════════════
+     MODULES GRID
+  ═══════════════════════════════════ */
+  .modules-section {
+    background: var(--navy-mid);
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  @media (max-width: 720px) {
+    .modules-grid { grid-template-columns: 1fr; }
+  }
+  .module-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 0% 0%, var(--gold-glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .module-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+  .module-card:hover::before { opacity: 1; }
+  .module-card:hover .module-arrow { transform: translateX(4px); }
+  .module-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .module-num {
+    position: absolute; top: 32px; right: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    user-select: none;
+  }
+  .module-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .module-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .module-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .module-tools {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 28px;
+  }
+  .tool-badge {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .module-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .module-arrow {
+    transition: transform 0.2s;
+  }
+  /* card accent stripe */
+  .module-card.obs    { border-top: 3px solid #4A90D9; }
+  .module-card.holyrics { border-top: 3px solid var(--gold); }
+  .module-card.social { border-top: 3px solid #3DAA72; }
+  .module-card.design { border-top: 3px solid #8B5CF6; }
+
+  /* ═══════════════════════════════════
+     WORKFLOW SECTION
+  ═══════════════════════════════════ */
+  .workflow-section {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  @media (max-width: 800px) {
+    .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .workflow-step {
+    padding: 36px 28px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    background: var(--navy-card);
+  }
+  .workflow-step:last-child { border-right: none; }
+  .workflow-step::after {
+    content: '→';
+    position: absolute;
+    right: -14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 18px;
+    z-index: 2;
+    background: var(--navy-card);
+    padding: 4px 2px;
+  }
+  .workflow-step:last-child::after { display: none; }
+  .step-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ═══════════════════════════════════
+     TEAM / ROLES SECTION
+  ═══════════════════════════════════ */
+  .team-section {
+    background: var(--navy-mid);
+  }
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+  @media (max-width: 800px) {
+    .roles-grid { grid-template-columns: 1fr; }
+  }
+  .role-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .role-icon { font-size: 28px; margin-bottom: 14px; }
+  .role-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .role-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .role-list {
+    list-style: none;
+  }
+  .role-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .role-list li:last-child { border-bottom: none; }
+  .role-list li::before {
+    content: '◆';
+    font-size: 6px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════════════════════════
+     LOCATIONS SECTION
+  ═══════════════════════════════════ */
+  .locations-section { background: var(--navy); }
+  .locations-grid {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    margin-top: 40px;
+  }
+  .location-pill {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 22px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px;
+  }
+  .location-pill .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .location-pill.hq .dot { background: var(--gold); }
+  .location-pill.branch .dot { background: var(--muted); }
+  .location-pill strong { color: var(--white); }
+  .location-pill span { color: var(--muted); font-size: 12px; }
+  .lang-pills {
+    display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap;
+  }
+  .lang-pill {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .lang-flag { font-size: 24px; margin-bottom: 6px; }
+  .lang-name { font-size: 14px; font-weight: 600; color: var(--white); }
+  .lang-iso {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  /* ═══════════════════════════════════
+     SUNDAY CHECKLIST
+  ═══════════════════════════════════ */
+  .sunday-section {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+  }
+  .checklist-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 56px;
+  }
+  @media (max-width: 720px) {
+    .checklist-cols { grid-template-columns: 1fr; }
+  }
+  .check-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .check-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .check-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .checklist {
+    list-style: none;
+  }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-box.done { background: var(--gold); border-color: var(--gold); }
+  .check-box.done::after { content: '✓'; font-size: 10px; color: var(--navy); font-weight: 700; }
+  .checklist li.done-item span { text-decoration: line-through; opacity: 0.5; }
+
+  /* ═══════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════ */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    height: 48px; width: auto; margin: 0 auto 16px; display: block;
+    filter: drop-shadow(0 4px 20px rgba(201,168,76,0.2));
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .footer-sub {
+    font-size: 13px; color: var(--muted); margin-bottom: 24px;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .footer-links a {
+    font-size: 12px; color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(122,139,160,0.5);
+    letter-spacing: 0.06em;
+  }
+
+  /* ═══════════════════════════════════
+     RESPONSIVE NAV
+  ═══════════════════════════════════ */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 28px; }
+    .stat-divider { display: none; }
+    footer { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <img src="Novo_Logo-01.png" alt="Assembly of God Ireland">
+    <div class="nav-brand-text">
+      Assembly of God
+      <span>Ireland Ministry · Media Dept.</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#modulos">Módulos</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#domingo">Domingo</a>
+    <div class="nav-lang">
+      <span class="lang-btn active">PT</span>
+      <span class="lang-btn">EN</span>
+      <span class="lang-btn">ES</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-chip">Departamento de Mídia</div>
+    <img src="Novo_Logo-01.png" alt="Assembly of God Ireland Ministry" class="hero-logo">
+    <h1>Assembly of God<br><em>Ireland Ministry</em></h1>
+    <p class="hero-sub">Manual do Departamento de Mídia</p>
+    <div class="hero-verse">
+      "Cantai ao Senhor um cântico novo; cantai ao Senhor, toda a terra."
+      <strong>Salmos 96:1 · Dublin, Irlanda</strong>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Congregações</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Idiomas</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Módulos de Mídia</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Alcance Online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MÓDULOS ══════════ -->
+<section class="modules-section" id="modulos">
+  <div class="container">
+    <div class="section-label">Manuais & Módulos</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Quatro frentes de<br><em>ação da mídia</em></h2>
+    <p class="section-desc">
+      Cada módulo cobre uma área estratégica do departamento. Acesse os manuais completos com guias passo a passo, checklists e boas práticas.
+    </p>
+
+    <div class="modules-grid">
+
+      <!-- OBS -->
+      <a href="Manual_OBS.html" class="module-card obs">
+        <div class="module-num">01</div>
+        <span class="module-icon">📡</span>
+        <div class="module-tag">Transmissão ao Vivo</div>
+        <h3 class="module-title">OBS Studio</h3>
+        <p class="module-desc">
+          Configuração completa do OBS para transmissão dos cultos no YouTube e Facebook, cenas, câmeras, áudio e checklists de domingo.
+        </p>
+        <div class="module-tools">
+          <span class="tool-badge">OBS Studio</span>
+          <span class="tool-badge">YouTube Live</span>
+          <span class="tool-badge">Facebook Live</span>
+          <span class="tool-badge">RTMP</span>
+        </div>
+        <span class="module-link">Acessar manual <span class="module-arrow">→</span></span>
+      </a>
+
+      <!-- Holyrics -->
+      <a href="manual_holyrics.html" class="module-card holyrics">
+        <div class="module-num">02</div>
+        <span class="module-icon">🎵</span>
+        <div class="module-tag">Projeção de Letras</div>
+        <h3 class="module-title">Holyrics</h3>
+        <p class="module-desc">
+          Projeção de letras de músicas, banners, textos bíblicos e avisos nas telas da igreja — com suporte trilingue e integração ao OBS.
+        </p>
+        <div class="module-tools">
+          <span class="tool-badge">Holyrics</span>
+          <span class="tool-badge">NDI</span>
+          <span class="tool-badge">PT · EN · ES</span>
+        </div>
+        <span class="module-link">Acessar manual <span class="module-arrow">→</span></span>
+      </a>
+
+      <!-- Social Media -->
+      <a href="manual_Social_Media.html" class="module-card social">
+        <div class="module-num">03</div>
+        <span class="module-icon">📸</span>
+        <div class="module-tag">Redes Sociais</div>
+        <h3 class="module-title">Social Media</h3>
+        <p class="module-desc">
+          Fotografia, criação de conteúdo e gestão do Instagram e Facebook da igreja — identidade visual, frequência de posts e boas práticas.
+        </p>
+        <div class="module-tools">
+          <span class="tool-badge">Instagram</span>
+          <span class="tool-badge">Facebook</span>
+          <span class="tool-badge">Canva</span>
+          <span class="tool-badge">Reels</span>
+        </div>
+        <span class="module-link">Acessar manual <span class="module-arrow">→</span></span>
+      </a>
+
+      <!-- Identidade Visual -->
+      <a href="manual_identidade_visual.html" class="module-card design">
+        <div class="module-num">04</div>
+        <span class="module-icon">🎨</span>
+        <div class="module-tag">Identidade Visual</div>
+        <h3 class="module-title">Criação de Artes</h3>
+        <p class="module-desc">
+          Manual de identidade visual da Assembly of God Ireland — paleta de cores, tipografia, logo, templates e boas práticas para artes, banners e redes sociais.
+        </p>
+        <div class="module-tools">
+          <span class="tool-badge">Identidade Visual</span>
+          <span class="tool-badge">Canva Pro</span>
+          <span class="tool-badge">Tipografia</span>
+          <span class="tool-badge">Paleta</span>
+        </div>
+        <span class="module-link">Acessar manual <span class="module-arrow">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WORKFLOW ══════════ -->
+<section class="workflow-section" id="workflow">
+  <div class="container">
+    <div class="section-label">Fluxo Semanal</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Da preparação ao<br><em>arquivo da pregação</em></h2>
+    <p class="section-desc">Ciclo de produção semanal do departamento de mídia — do planejamento à publicação.</p>
+
+    <div class="workflow-grid">
+      <div class="workflow-step">
+        <div class="step-day">Segunda — Terça</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Planejamento</div>
+        <div class="step-desc">Definir temas do culto, conteúdo para redes, agenda de postagens e roteiro do Holyrics.</div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-day">Quarta — Quinta</div>
+        <span class="step-icon">🎨</span>
+        <div class="step-title">Criação</div>
+        <div class="step-desc">Artes para redes sociais, letras de músicas no Holyrics, configuração de cenas no OBS.</div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-day">Sábado</div>
+        <span class="step-icon">✅</span>
+        <div class="step-title">Preparação</div>
+        <div class="step-desc">Teste de equipamentos, revisão do roteiro, postagem prévia, checklists de domingo.</div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-day">Domingo</div>
+        <span class="step-icon">🔴</span>
+        <div class="step-title">Ao Vivo</div>
+        <div class="step-desc">Abertura da transmissão, operação do Holyrics, monitoramento do stream e encerramento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EQUIPE ══════════ -->
+<section class="team-section" id="equipe">
+  <div class="container">
+    <div class="section-label">Equipe & Funções</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Cada área tem seu<br><em>responsável</em></h2>
+    <p class="section-desc">O departamento de mídia é dividido em três funções principais. Cada voluntário deve conhecer seu módulo e o fluxo completo do domingo.</p>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">📡</div>
+        <div class="role-title">Operador de Transmissão</div>
+        <div class="role-subtitle">OBS · YouTube · Facebook</div>
+        <ul class="role-list">
+          <li>Configurar e operar o OBS Studio</li>
+          <li>Gerenciar cenas durante o culto</li>
+          <li>Monitorar qualidade do stream</li>
+          <li>Gravar localmente o culto</li>
+          <li>Editar e publicar o arquivo no YouTube</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🎵</div>
+        <div class="role-title">Operador de Projeção</div>
+        <div class="role-subtitle">Holyrics · Telas · Slides</div>
+        <ul class="role-list">
+          <li>Cadastrar e organizar letras de músicas</li>
+          <li>Projetar slides durante o culto</li>
+          <li>Exibir textos bíblicos e avisos</li>
+          <li>Sincronizar com o OBS via NDI</li>
+          <li>Manter o banco de músicas atualizado</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">📸</div>
+        <div class="role-title">Gestor de Redes Sociais</div>
+        <div class="role-subtitle">Instagram · Facebook · Canva</div>
+        <ul class="role-list">
+          <li>Fotografar e filmar momentos do culto</li>
+          <li>Criar artes para Instagram e Facebook</li>
+          <li>Postar conteúdo seguindo o calendário</li>
+          <li>Responder comentários e mensagens</li>
+          <li>Analisar métricas e alcance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOCALIDADES ══════════ -->
+<section class="locations-section">
+  <div class="container">
+    <div class="section-label">Congregações & Idiomas</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Uma missão,<br><em>múltiplas culturas</em></h2>
+    <p class="section-desc">A Assembly of God Ireland Ministry atende comunidades de diferentes origens, com cultos e comunicação nos três idiomas principais.</p>
+
+    <div class="locations-grid">
+      <div class="location-pill hq">
+        <div class="dot"></div>
+        <strong>Dublin</strong>
+        <span>Sede Central</span>
+      </div>
+      <div class="location-pill branch">
+        <div class="dot"></div>
+        <strong>Cork</strong>
+        <span>Congregação</span>
+      </div>
+      <div class="location-pill branch">
+        <div class="dot"></div>
+        <strong>Limerick</strong>
+        <span>Congregação</span>
+      </div>
+      <div class="location-pill branch">
+        <div class="dot"></div>
+        <strong>Galway</strong>
+        <span>Congregação</span>
+      </div>
+    </div>
+
+    <div class="lang-pills">
+      <div class="lang-pill">
+        <div class="lang-flag">🇧🇷</div>
+        <div class="lang-name">Português</div>
+        <div class="lang-iso">PT-BR</div>
+      </div>
+      <div class="lang-pill">
+        <div class="lang-flag">🇮🇪</div>
+        <div class="lang-name">English</div>
+        <div class="lang-iso">EN-IE</div>
+      </div>
+      <div class="lang-pill">
+        <div class="lang-flag">🇪🇸</div>
+        <div class="lang-name">Español</div>
+        <div class="lang-iso">ES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CHECKLIST DOMINGO ══════════ -->
+<section class="sunday-section" id="domingo">
+  <div class="container">
+    <div class="section-label">Checklist Interativo</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Checklist do<br><em>Dia do Culto</em></h2>
+    <p class="section-desc">Marque cada item conforme for preparando a transmissão. Clique nas caixas para acompanhar o progresso.</p>
+
+    <div class="checklist-cols">
+      <div class="check-card">
+        <div class="check-card-title">🕐 60–30 min antes</div>
+        <div class="check-card-sub">Pré-produção</div>
+        <ul class="checklist" id="list-a">
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Ligar todos os equipamentos</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Testar internet (upload &gt;10Mbps)</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Abrir Holyrics e carregar roteiro</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Verificar câmeras no OBS</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Testar áudio e níveis da mesa</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Verificar keys de streaming</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Atualizar countdown.html</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Confirmar nome dos convidados</span></li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <div class="check-card-title">📡 30–15 min antes</div>
+        <div class="check-card-sub">Pré-transmissão</div>
+        <ul class="checklist" id="list-b">
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Iniciar transmissão (cena ESTREIA)</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Verificar stream no YouTube Studio</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Verificar stream no Facebook</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Compartilhar link nos grupos</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Confirmar áudio com equipe do palco</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Verificar logo/marca d'água</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Ativar gravação local</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Confirmar slides com operador Holyrics</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <img src="Novo_Logo-01.png" alt="Assembly of God Ireland" class="footer-logo">
+  <div class="footer-name">Assembly of God — Ireland Ministry</div>
+  <div class="footer-sub">Departamento de Mídia · Dublin, Irlanda</div>
+  <div class="footer-links">
+    <a href="Manual_OBS.html">Manual OBS</a>
+    <a href="manual_holyrics.html">Manual Holyrics</a>
+    <a href="manual_Social_Media.html">Manual Social Media</a>
+    <a href="manual_identidade_visual.html">Identidade Visual</a>
+  </div>
+  <div class="footer-copy">EN · PT · ES &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Assembly of God Ireland Ministry</div>
+</footer>
+
+<script>
+  function toggle(box) {
+    box.classList.toggle('done');
+    const li = box.parentElement;
+    li.classList.toggle('done-item');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Uso do Logotipo — Assembly of God Ireland Ministry</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #1E4471;
+    --navy-deep:  #0D2742;
+    --navy-light: rgba(30,68,113,0.08);
+    --teal:       #2D9CA7;
+    --teal-light: #5DBCC8;
+    --gold:       #B8945F;
+    --gold-light: #D4B88A;
+    --white:      #FFFFFF;
+    --warm-white: #F8F6F3;
+    --text-muted: #666666;
+    --border:     rgba(30,68,113,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--navy-deep);
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+    padding: 72px 40px 60px;
+    text-align: center;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(45,156,167,0.18) 0%, transparent 55%),
+      radial-gradient(circle at 80% 20%, rgba(184,148,95,0.12) 0%, transparent 45%);
+  }
+  header .badge {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,148,95,0.4);
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 52px);
+    color: var(--white);
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  header h1 span { color: var(--gold); }
+  header p.sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    position: relative;
+    margin-bottom: 36px;
+  }
+  header .version-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  header .version-line::before, header .version-line::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: rgba(184,148,95,0.4);
+  }
+
+  /* ── NAV ── */
+  nav.toc {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 32px;
+  }
+  nav.toc ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.toc ul::-webkit-scrollbar { display: none; }
+  nav.toc ul li a {
+    display: block;
+    padding: 16px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  nav.toc ul li a:hover {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ── */
+  section {
+    margin-top: 72px;
+    animation: fadeUp .5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-label .num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+    min-width: 28px;
+  }
+  .section-label h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── LOGO SHOWCASE ── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .logo-box {
+    border-radius: 8px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .logo-box.bg-white   { background: #fff; }
+  .logo-box.bg-navy    { background: var(--navy-deep); }
+  .logo-box.bg-teal    { background: var(--teal); }
+  .logo-box.bg-warm    { background: var(--warm-white); }
+  .logo-box.bg-grad    { background: linear-gradient(135deg, #5DBCC8 0%, #3A7CA5 50%, #1E4471 100%); }
+
+  .logo-placeholder {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* SVG Logo visual aproximado */
+  .logo-placeholder svg { width: 100%; height: 100%; }
+
+  .logo-box .logo-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .logo-box.bg-white .logo-label,
+  .logo-box.bg-warm  .logo-label  { color: var(--navy); }
+  .logo-box.bg-navy  .logo-label,
+  .logo-box.bg-teal  .logo-label,
+  .logo-box.bg-grad  .logo-label  { color: rgba(255,255,255,0.75); }
+
+  .logo-box .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: -12px;
+  }
+  .logo-box.bg-navy .logo-sub,
+  .logo-box.bg-teal .logo-sub,
+  .logo-box.bg-grad .logo-sub { color: rgba(255,255,255,0.5); }
+
+  /* Approved / Forbidden chips */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .chip.ok   { background: #E8F5E9; color: #2E7D32; }
+  .chip.no   { background: #FFEBEE; color: #C62828; }
+
+  /* ── CLEARSPACE ── */
+  .clearspace-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: var(--warm-white);
+    border-radius: 8px;
+    border: 1px dashed var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .clearspace-demo .zone {
+    position: absolute;
+    inset: 20px;
+    border: 1.5px dashed rgba(184,148,95,0.5);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .clearspace-demo .zone-label {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    background: var(--warm-white);
+    padding: 0 8px;
+  }
+  .clearspace-inner {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 16px rgba(30,68,113,0.08);
+    position: relative;
+    z-index: 1;
+  }
+  .x-unit {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  /* arrows */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .arrow-row .a { color: var(--gold); font-weight: 700; }
+
+  /* ── SIZES TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--warm-white); }
+  td strong { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; color: var(--navy); }
+
+  /* ── DO/DON'T GRID ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .do-dont { grid-template-columns: 1fr; } }
+  .do-box, .dont-box {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .do-box   { border: 1.5px solid #A5D6A7; }
+  .dont-box { border: 1.5px solid #EF9A9A; }
+  .do-box   .label-bar { background: #E8F5E9; color: #2E7D32; }
+  .dont-box .label-bar { background: #FFEBEE; color: #C62828; }
+  .label-bar {
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .do-dont .visual {
+    padding: 28px 16px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--white);
+    font-size: 13px;
+    color: var(--navy-deep);
+    text-align: center;
+  }
+  .do-dont .visual .desc {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    max-width: 200px;
+  }
+
+  /* Logo distortion demos */
+  .logo-mini {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .logo-mini .circle {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #5DBCC8, #1E4471);
+    border-radius: 50%;
+    position: relative;
+    display: flex; align-items:center; justify-content:center;
+    border: 2px solid var(--gold);
+  }
+  .logo-mini .circle::after {
+    content: '🕊️';
+    font-size: 22px;
+  }
+  .logo-mini .wordmark {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 9px;
+    color: var(--navy);
+    line-height: 1.2;
+    text-align: center;
+  }
+  .logo-mini .wordmark span { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 8px; display: block; }
+
+  /* distortions */
+  .stretch-x .circle { transform: scaleX(1.6); }
+  .stretch-y .circle { transform: scaleY(1.6); }
+  .low-contrast        { background: #e0e0e0; padding: 8px; border-radius: 4px; }
+  .low-contrast .circle { background: #ccc; border-color: #bbb; }
+  .low-contrast .wordmark { color: #bbb; }
+  .on-clutter { background: repeating-linear-gradient(45deg, #5DBCC8, #5DBCC8 4px, #3A7CA5 4px, #3A7CA5 8px); padding: 10px; border-radius: 4px; }
+  .wrong-color .circle { background: #e53935; border-color: #ff7043; }
+  .wrong-color .wordmark { color: #e53935; }
+
+  /* ── FILES TABLE ── */
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .file-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+  }
+  .file-card .ext {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .file-card .ext span { color: var(--teal); }
+  .file-card .name {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12px;
+    color: var(--navy-deep);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .file-card .use {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .checklist li .ico {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    background: var(--navy-light);
+    border: 1.5px solid var(--navy);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── RULE CALLOUT ── */
+  .callout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-left: 3px solid var(--gold);
+    background: rgba(184,148,95,0.06);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .callout .icon { font-size: 22px; flex-shrink: 0; }
+  .callout p { font-size: 13px; color: var(--navy-deep); }
+  .callout p strong { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-deep);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 12px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 48px 0 0;
+    opacity: .5;
+  }
+
+  /* ── COLOR SWATCH inline ── */
+  .swatch {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  p { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ HEADER -->
+<header>
+  <div class="badge">Identidade Visual · Versão 1.0 · 2026</div>
+  <h1>Manual de Uso<br><span>do Logotipo</span></h1>
+  <p class="sub">Assembly of God Ireland Ministry</p>
+  <div class="version-line">Uma Igreja &nbsp;·&nbsp; Uma Família &nbsp;·&nbsp; Lugar de Transformação</div>
+</header>
+
+<!-- ══════════════════════════════════════ NAV -->
+<nav class="toc">
+  <ul>
+    <li><a href="#overview">Visão Geral</a></li>
+    <li><a href="#versions">Versões</a></li>
+    <li><a href="#clearspace">Área de Proteção</a></li>
+    <li><a href="#sizes">Tamanhos</a></li>
+    <li><a href="#backgrounds">Fundos</a></li>
+    <li><a href="#dont">Proibições</a></li>
+    <li><a href="#files">Arquivos</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════ 1 · VISÃO GERAL -->
+<section id="overview">
+  <div class="section-label">
+    <span class="num">01</span>
+    <h2>Visão Geral do Logotipo</h2>
+  </div>
+
+  <div class="card">
+    <h3>Anatomia</h3>
+    <p>O logotipo da Assembly of God Ireland Ministry é composto por <strong>dois elementos inseparáveis</strong>: o <strong>símbolo</strong> (ícone) e o <strong>wordmark</strong> (tipografia). Ambos foram criados para funcionar sempre em conjunto na versão principal.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px;">
+      <div style="background:var(--warm-white);border-radius:6px;padding:18px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🌍</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;color:var(--navy);margin-bottom:4px;">Globo Terrestre</div>
+        <div style="font-size:11px;color:var(--text-muted);">Alcance global da missão. Tons de azul e turquesa em gradiente oceânico.</div>
+      </div>
+      <div style="background:var(--warm-white);border-radius:6px;padding:18px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🕊️</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;color:var(--navy);margin-bottom:4px;">Pomba com Ramo</div>
+        <div style="font-size:11px;color:var(--text-muted);">Espírito Santo e paz. Corpo branco com contorno dourado, ramo de oliveira.</div>
+      </div>
+      <div style="background:var(--warm-white);border-radius:6px;padding:18px;text-align:center;">
+        <div style="font-size:36px;margin-bottom:8px;font-family:'Montserrat',sans-serif;font-weight:900;color:var(--navy);">Ag</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;color:var(--navy);margin-bottom:4px;">Assembly of God</div>
+        <div style="font-size:11px;color:var(--text-muted);">Montserrat ExtraBold, azul navy. Título institucional principal.</div>
+      </div>
+      <div style="background:var(--warm-white);border-radius:6px;padding:18px;text-align:center;">
+        <div style="font-size:30px;margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold);">Im</div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;color:var(--navy);margin-bottom:4px;">Ireland Ministry</div>
+        <div style="font-size:11px;color:var(--text-muted);">Cormorant Garamond SemiBold, dourado. Subtítulo elegante com traços laterais.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="icon">⚖️</span>
+    <p><strong>Princípio fundamental:</strong> O logotipo é o ativo visual mais valioso da nossa marca. Cada aplicação deve preservar sua legibilidade, proporções e integridade cromática. Em caso de dúvida, consulte o coordenador de comunicação antes de usar.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 2 · VERSÕES -->
+<section id="versions">
+  <div class="section-label">
+    <span class="num">02</span>
+    <h2>Versões Aprovadas</h2>
+  </div>
+
+  <div class="logo-grid">
+
+    <!-- Full Color / Branco -->
+    <div class="logo-box bg-white">
+      <div class="logo-placeholder">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#5DBCC8"/>
+              <stop offset="55%" stop-color="#3A7CA5"/>
+              <stop offset="100%" stop-color="#1E4471"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" fill="url(#g1)" stroke="#B8945F" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#B8945F" stroke-width="1"/>
+          <!-- pomba simplificada -->
+          <ellipse cx="52" cy="46" rx="14" ry="9" fill="white" transform="rotate(-20,52,46)"/>
+          <ellipse cx="44" cy="43" rx="8" ry="5" fill="white" transform="rotate(-30,44,43)"/>
+          <circle  cx="44" cy="40" r="4" fill="white"/>
+          <line x1="57" y1="46" x2="66" y2="38" stroke="#B8945F" stroke-width="1.5"/>
+          <line x1="57" y1="46" x2="60" y2="54" stroke="#B8945F" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-label">Full Color</div>
+        <div class="logo-sub">Fundo branco ou claro</div>
+      </div>
+      <span class="chip ok">✓ Principal</span>
+    </div>
+
+    <!-- Reversed / Fundo navy -->
+    <div class="logo-box bg-navy">
+      <div class="logo-placeholder">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#5DBCC8"/>
+              <stop offset="100%" stop-color="#1E4471"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" fill="url(#g2)" stroke="#D4B88A" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#D4B88A" stroke-width="1"/>
+          <ellipse cx="52" cy="46" rx="14" ry="9" fill="white" transform="rotate(-20,52,46)"/>
+          <ellipse cx="44" cy="43" rx="8" ry="5" fill="white" transform="rotate(-30,44,43)"/>
+          <circle  cx="44" cy="40" r="4" fill="white"/>
+          <line x1="57" y1="46" x2="66" y2="38" stroke="#D4B88A" stroke-width="1.5"/>
+          <line x1="57" y1="46" x2="60" y2="54" stroke="#D4B88A" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-label">Versão Reversed</div>
+        <div class="logo-sub" style="color:rgba(255,255,255,0.45)">Fundo navy escuro</div>
+      </div>
+      <span class="chip ok">✓ Aprovado</span>
+    </div>
+
+    <!-- Gradiente -->
+    <div class="logo-box bg-grad">
+      <div class="logo-placeholder">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="42" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+          <ellipse cx="52" cy="46" rx="14" ry="9" fill="white" transform="rotate(-20,52,46)"/>
+          <ellipse cx="44" cy="43" rx="8" ry="5" fill="white" transform="rotate(-30,44,43)"/>
+          <circle  cx="44" cy="40" r="4" fill="white"/>
+          <line x1="57" y1="46" x2="66" y2="38" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <line x1="57" y1="46" x2="60" y2="54" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-label">Sobre Gradiente</div>
+        <div class="logo-sub">Wordmark em branco</div>
+      </div>
+      <span class="chip ok">✓ Aprovado</span>
+    </div>
+
+    <!-- Monocromático navy -->
+    <div class="logo-box bg-warm">
+      <div class="logo-placeholder">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#1E4471" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#1E4471" stroke-width="1"/>
+          <ellipse cx="52" cy="46" rx="14" ry="9" fill="#1E4471" transform="rotate(-20,52,46)"/>
+          <ellipse cx="44" cy="43" rx="8" ry="5" fill="#1E4471" transform="rotate(-30,44,43)"/>
+          <circle  cx="44" cy="40" r="4" fill="#1E4471"/>
+          <line x1="57" y1="46" x2="66" y2="38" stroke="#1E4471" stroke-width="1.5"/>
+          <line x1="57" y1="46" x2="60" y2="54" stroke="#1E4471" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-label">Monocromático Navy</div>
+        <div class="logo-sub">Uma cor — impressão limitada</div>
+      </div>
+      <span class="chip ok">✓ Permitido</span>
+    </div>
+
+    <!-- Somente símbolo -->
+    <div class="logo-box bg-white" style="grid-column: span 1;">
+      <div class="logo-placeholder" style="width:80px;height:80px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g3" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#5DBCC8"/>
+              <stop offset="100%" stop-color="#1E4471"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#g3)" stroke="#B8945F" stroke-width="3"/>
+          <ellipse cx="52" cy="46" rx="18" ry="12" fill="white" transform="rotate(-20,52,46)"/>
+          <ellipse cx="42" cy="42" rx="10" ry="7" fill="white" transform="rotate(-30,42,42)"/>
+          <circle  cx="42" cy="38" r="6" fill="white"/>
+          <line x1="62" y1="46" x2="74" y2="35" stroke="#B8945F" stroke-width="2"/>
+          <line x1="62" y1="46" x2="66" y2="60" stroke="#B8945F" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-label">Somente Símbolo</div>
+        <div class="logo-sub">Ícone / avatar / favicon</div>
+      </div>
+      <span class="chip ok">✓ Uso secundário</span>
+    </div>
+
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <span class="icon">💡</span>
+    <p>O símbolo isolado (sem o wordmark) só deve ser usado quando o contexto já deixa clara a identidade da igreja — por exemplo, em foto de perfil onde o nome da conta já aparece. Em materiais independentes, sempre use a versão completa.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 3 · CLEARSPACE -->
+<section id="clearspace">
+  <div class="section-label">
+    <span class="num">03</span>
+    <h2>Área de Proteção</h2>
+  </div>
+
+  <div class="card">
+    <h3>Espaço mínimo ao redor do logotipo</h3>
+    <p>O logotipo deve sempre ter um espaço de respiro ao seu redor. A unidade de medida é <strong>x</strong> — definida como a altura da letra "A" maiúscula em "Assembly".</p>
+    <p>Nenhum texto, imagem, borda, sangria ou outro elemento visual deve entrar nessa zona.</p>
+
+    <div class="clearspace-demo" style="margin-top:24px;">
+      <div class="zone">
+        <span class="zone-label">Zona de proteção = 1x em cada lado</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="x-unit">← 1x →</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="x-unit" style="writing-mode:vertical-rl;transform:rotate(180deg);">↑ 1x ↓</div>
+          <div class="clearspace-inner">
+            <svg viewBox="0 0 120 80" width="120" height="80" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="g4" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#5DBCC8"/>
+                  <stop offset="100%" stop-color="#1E4471"/>
+                </radialGradient>
+              </defs>
+              <circle cx="34" cy="32" r="26" fill="url(#g4)" stroke="#B8945F" stroke-width="2"/>
+              <ellipse cx="36" cy="30" rx="10" ry="7" fill="white" transform="rotate(-20,36,30)"/>
+              <ellipse cx="29" cy="28" rx="6" ry="4" fill="white" transform="rotate(-30,29,28)"/>
+              <circle cx="29" cy="25" r="3.5" fill="white"/>
+              <text x="65" y="30" font-family="Montserrat,sans-serif" font-weight="800" font-size="10" fill="#1E4471">Assembly</text>
+              <text x="65" y="42" font-family="Montserrat,sans-serif" font-weight="800" font-size="10" fill="#1E4471">of God</text>
+              <text x="65" y="53" font-family="Cormorant Garamond,serif" font-weight="600" font-size="8" fill="#B8945F">— Ireland Ministry —</text>
+            </svg>
+          </div>
+          <div class="x-unit" style="writing-mode:vertical-rl;">↑ 1x ↓</div>
+        </div>
+        <div class="x-unit">← 1x →</div>
+      </div>
+    </div>
+
+    <div class="arrow-row">
+      <span>Mínimo absoluto: </span>
+      <span class="a">1× altura do "A" de Assembly</span>
+      <span> em todos os lados</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 4 · TAMANHOS -->
+<section id="sizes">
+  <div class="section-label">
+    <span class="num">04</span>
+    <h2>Tamanhos Mínimos</h2>
+  </div>
+
+  <div class="card">
+    <h3>Tamanhos por plataforma</h3>
+    <p style="margin-bottom:20px;">Abaixo dos tamanhos mínimos, o logotipo perde legibilidade e parece pixelizado. Nunca use o logotipo menor do que indicado.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Plataforma / Uso</th>
+          <th>Tamanho Mínimo</th>
+          <th>Recomendado</th>
+          <th>Formato</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Post Instagram (feed)</strong></td>
+          <td>120px de largura</td>
+          <td>200–280px</td>
+          <td>PNG transparente</td>
+        </tr>
+        <tr>
+          <td><strong>Stories / Reels</strong></td>
+          <td>150px de largura</td>
+          <td>220–300px</td>
+          <td>PNG transparente</td>
+        </tr>
+        <tr>
+          <td><strong>Foto de perfil</strong></td>
+          <td>Símbolo 512×512px</td>
+          <td>512×512px</td>
+          <td>PNG ou JPG</td>
+        </tr>
+        <tr>
+          <td><strong>Projeção em tela</strong></td>
+          <td>200px na largura da tela</td>
+          <td>300–400px</td>
+          <td>PNG transparente</td>
+        </tr>
+        <tr>
+          <td><strong>Transmissão YouTube</strong></td>
+          <td>180px de largura</td>
+          <td>250–350px</td>
+          <td>PNG transparente</td>
+        </tr>
+        <tr>
+          <td><strong>Impressão (panfleto)</strong></td>
+          <td>3 cm de largura</td>
+          <td>5–8 cm</td>
+          <td>SVG ou PDF vetorial</td>
+        </tr>
+        <tr>
+          <td><strong>Banner físico</strong></td>
+          <td>10 cm de largura</td>
+          <td>15–25 cm</td>
+          <td>AI, EPS ou PDF 300dpi</td>
+        </tr>
+        <tr>
+          <td><strong>Favicon / ícone web</strong></td>
+          <td>32×32px (símbolo)</td>
+          <td>64×64px</td>
+          <td>ICO ou PNG</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 5 · FUNDOS -->
+<section id="backgrounds">
+  <div class="section-label">
+    <span class="num">05</span>
+    <h2>Uso em Fundos</h2>
+  </div>
+
+  <div class="logo-grid">
+
+    <div class="logo-box bg-white" style="border:1.5px solid #A5D6A7;">
+      <div style="font-size:28px;">✅</div>
+      <div>
+        <div class="logo-label" style="color:var(--navy);">Fundo Branco</div>
+        <div class="logo-sub">#FFFFFF — Uso principal</div>
+      </div>
+      <span class="chip ok">Versão full color</span>
+    </div>
+
+    <div class="logo-box bg-warm" style="border:1.5px solid #A5D6A7;">
+      <div style="font-size:28px;">✅</div>
+      <div>
+        <div class="logo-label">Fundo Warm White</div>
+        <div class="logo-sub">#F8F6F3 — Posts institucionais</div>
+      </div>
+      <span class="chip ok">Versão full color</span>
+    </div>
+
+    <div class="logo-box bg-navy" style="border:1.5px solid #A5D6A7;">
+      <div style="font-size:28px;">✅</div>
+      <div>
+        <div class="logo-label">Fundo Navy</div>
+        <div class="logo-sub">#0D2742 — Posts inspiracionais</div>
+      </div>
+      <span class="chip ok">Versão reversed</span>
+    </div>
+
+    <div class="logo-box bg-grad" style="border:1.5px solid #A5D6A7;">
+      <div style="font-size:28px;">✅</div>
+      <div>
+        <div class="logo-label">Gradiente Oceânico</div>
+        <div class="logo-sub">Citações e destaques</div>
+      </div>
+      <span class="chip ok">Wordmark branco</span>
+    </div>
+
+    <div class="logo-box bg-teal" style="border:1.5px solid #EF9A9A;">
+      <div style="font-size:28px;">⚠️</div>
+      <div>
+        <div class="logo-label">Fundo Teal</div>
+        <div class="logo-sub">Apenas com overlay branco 20%</div>
+      </div>
+      <span class="chip no">Cuidado especial</span>
+    </div>
+
+    <div class="logo-box" style="background:#f44336;border:1.5px solid #EF9A9A;">
+      <div style="font-size:28px;">❌</div>
+      <div>
+        <div class="logo-label" style="color:white;">Fundo Colorido Aleatório</div>
+        <div class="logo-sub" style="color:rgba(255,255,255,0.6);">Cores fora da paleta</div>
+      </div>
+      <span class="chip no">Nunca usar</span>
+    </div>
+
+    <div class="logo-box" style="background:#000;border:1.5px solid #EF9A9A;">
+      <div style="font-size:28px;">❌</div>
+      <div>
+        <div class="logo-label" style="color:white;">Fundo Preto Sólido</div>
+        <div class="logo-sub" style="color:rgba(255,255,255,0.5);">Usar Deep Navy (#0D2742) em vez</div>
+      </div>
+      <span class="chip no">Proibido</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 6 · PROIBIÇÕES -->
+<section id="dont">
+  <div class="section-label">
+    <span class="num">06</span>
+    <h2>O Que Nunca Fazer</h2>
+  </div>
+
+  <div class="do-dont">
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não distorcer proporções</div>
+      <div class="visual">
+        <div class="logo-mini stretch-x">
+          <div class="circle"></div>
+        </div>
+        <div class="desc">Jamais estique ou comprima o logotipo horizontal ou verticalmente</div>
+      </div>
+    </div>
+
+    <div class="do-box">
+      <div class="label-bar">✅ Sempre redimensionar proporcionalmente</div>
+      <div class="visual">
+        <div class="logo-mini">
+          <div class="circle"></div>
+          <div class="wordmark">Assembly of God<span>— Ireland Ministry —</span></div>
+        </div>
+        <div class="desc">Use Shift + arrastar no Canva para manter as proporções</div>
+      </div>
+    </div>
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não aplicar sobre fundo confuso</div>
+      <div class="visual">
+        <div class="on-clutter">
+          <div class="logo-mini">
+            <div class="circle"></div>
+            <div class="wordmark" style="color:white;">Assembly of God<span style="color:white;">— Ireland Ministry —</span></div>
+          </div>
+        </div>
+        <div class="desc">Padrões ou fotos sem overlay afetam a legibilidade</div>
+      </div>
+    </div>
+
+    <div class="do-box">
+      <div class="label-bar">✅ Usar overlay sólido ou desfoque</div>
+      <div class="visual">
+        <div style="background:rgba(30,68,113,0.85);padding:12px;border-radius:4px;">
+          <div class="logo-mini">
+            <div class="circle"></div>
+            <div class="wordmark" style="color:white;">Assembly of God<span style="color:rgba(212,184,138,1);">— Ireland Ministry —</span></div>
+          </div>
+        </div>
+        <div class="desc">Overlay navy (80%+) sobre fotos garante contraste adequado</div>
+      </div>
+    </div>
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não alterar as cores</div>
+      <div class="visual">
+        <div class="logo-mini wrong-color">
+          <div class="circle"></div>
+          <div class="wordmark">Assembly of God<span style="color:#ff7043;">— Ireland Ministry —</span></div>
+        </div>
+        <div class="desc">Nunca troque azul navy por outras cores no wordmark</div>
+      </div>
+    </div>
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não adicionar sombras pesadas</div>
+      <div class="visual">
+        <div class="logo-mini" style="filter:drop-shadow(4px 6px 8px rgba(0,0,0,0.6));">
+          <div class="circle"></div>
+          <div class="wordmark">Assembly of God<span>— Ireland Ministry —</span></div>
+        </div>
+        <div class="desc">Sombras excessivas tiram a leveza e elegância da marca</div>
+      </div>
+    </div>
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não usar baixo contraste</div>
+      <div class="visual">
+        <div class="logo-mini low-contrast">
+          <div class="circle"></div>
+          <div class="wordmark">Assembly of God<span>— Ireland Ministry —</span></div>
+        </div>
+        <div class="desc">Logotipo sobre cinza claro ou cores semelhantes é ilegível</div>
+      </div>
+    </div>
+
+    <div class="dont-box">
+      <div class="label-bar">❌ Não recortar ou obstruir</div>
+      <div class="visual">
+        <div style="overflow:hidden;width:60px;height:40px;border:2px solid #EF9A9A;border-radius:4px;">
+          <div class="logo-mini" style="transform:translateX(-10px);">
+            <div class="circle"></div>
+          </div>
+        </div>
+        <div class="desc">Nunca corte partes do símbolo ou do wordmark com bordas ou molduras</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:20px;" class="card">
+    <h3>Outras Proibições Específicas</h3>
+    <ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Rotacionar o logotipo</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Inverter (espelhar) horizontalmente</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Aplicar efeitos de brilho ou neon</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Separar pomba do globo</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Usar versões não aprovadas</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Alterar o texto do wordmark</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Colocar dentro de formas (círculo, losango)</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Combinar com outros logos sem aprovação</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Recriar com outras fontes ou ícones</li>
+      <li style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="color:#C62828;font-weight:700;">✕</span> Usar imagem pixelizada (baixa resolução)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 7 · ARQUIVOS -->
+<section id="files">
+  <div class="section-label">
+    <span class="num">07</span>
+    <h2>Arquivos Oficiais</h2>
+  </div>
+
+  <div class="card">
+    <h3>Formatos disponíveis e quando usar</h3>
+    <div class="file-grid">
+      <div class="file-card">
+        <div class="ext"><span>.PNG</span></div>
+        <div class="name">Logo Full Color (transparente)</div>
+        <div class="use">Posts, stories, Canva, projeção, YouTube</div>
+      </div>
+      <div class="file-card">
+        <div class="ext"><span>.SVG</span></div>
+        <div class="name">Logo Vetorial</div>
+        <div class="use">Web, edição avançada, qualquer tamanho</div>
+      </div>
+      <div class="file-card">
+        <div class="ext"><span>.PNG</span></div>
+        <div class="name">Logo Branca (reversed)</div>
+        <div class="use">Fundos escuros, sobreposição em fotos</div>
+      </div>
+      <div class="file-card">
+        <div class="ext"><span>.PNG</span></div>
+        <div class="name">Logo Monocromática Navy</div>
+        <div class="use">Impressões, documentos simples</div>
+      </div>
+      <div class="file-card">
+        <div class="ext"><span>.PNG</span></div>
+        <div class="name">Símbolo (512×512px)</div>
+        <div class="use">Foto de perfil, favicon, ícone de app</div>
+      </div>
+      <div class="file-card">
+        <div class="ext"><span>.PDF</span></div>
+        <div class="name">Versão Impressão</div>
+        <div class="use">Banners físicos, gráficas, 300dpi</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <span class="icon">📁</span>
+      <p><strong>Organização de pastas:</strong> Todos os arquivos estão na pasta compartilhada <em>Assembly_of_God_Ireland_Brand_Assets / 01_Logos /</em>. Nunca use arquivos salvos diretamente de posts ou screenshots — sempre use os arquivos originais da pasta oficial.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Como acessar no Canva</h3>
+    <ol style="list-style:none;counter-reset:steps;display:flex;flex-direction:column;gap:12px;">
+      <li style="display:flex;gap:14px;align-items:flex-start;counter-increment:steps;">
+        <span style="min-width:28px;height:28px;border-radius:50%;background:var(--navy);color:white;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">1</span>
+        <span style="font-size:13px;padding-top:4px;">Abra o Canva e acesse o <strong>Brand Kit</strong> da Assembly of God Ireland Ministry na barra lateral.</span>
+      </li>
+      <li style="display:flex;gap:14px;align-items:flex-start;counter-increment:steps;">
+        <span style="min-width:28px;height:28px;border-radius:50%;background:var(--navy);color:white;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">2</span>
+        <span style="font-size:13px;padding-top:4px;">Em <strong>Logos</strong>, você encontrará todas as versões aprovadas prontas para usar.</span>
+      </li>
+      <li style="display:flex;gap:14px;align-items:flex-start;counter-increment:steps;">
+        <span style="min-width:28px;height:28px;border-radius:50%;background:var(--navy);color:white;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">3</span>
+        <span style="font-size:13px;padding-top:4px;">Clique na versão desejada para inserir no seu design — o Canva já mantém as proporções automaticamente.</span>
+      </li>
+      <li style="display:flex;gap:14px;align-items:flex-start;counter-increment:steps;">
+        <span style="min-width:28px;height:28px;border-radius:50%;background:var(--gold);color:white;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">!</span>
+        <span style="font-size:13px;padding-top:4px;"><strong>Atenção:</strong> Nunca faça upload de uma nova versão do logo por conta própria. Qualquer atualização deve ser feita pelo coordenador de comunicação.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ 8 · CHECKLIST -->
+<section id="checklist">
+  <div class="section-label">
+    <span class="num">08</span>
+    <h2>Checklist Antes de Publicar</h2>
+  </div>
+
+  <div class="card">
+    <h3>Verificação de Uso do Logotipo</h3>
+    <p style="margin-bottom:20px;font-size:13px;">Antes de finalizar qualquer arte que contenha o logotipo, confirme cada item abaixo:</p>
+
+    <ul class="checklist">
+      <li><div class="ico"></div>Estou usando a versão correta para este fundo</li>
+      <li><div class="ico"></div>O logotipo não está distorcido ou rotacionado</li>
+      <li><div class="ico"></div>A área de proteção (1x) está preservada em todos os lados</li>
+      <li><div class="ico"></div>Nenhum elemento sobrepõe ou corta o logotipo</li>
+      <li><div class="ico"></div>O arquivo é PNG ou SVG original (não screenshot)</li>
+      <li><div class="ico"></div>A resolução é ≥ 1080px de largura (para digital)</li>
+      <li><div class="ico"></div>O contraste com o fundo está adequado (mínimo 4.5:1)</li>
+      <li><div class="ico"></div>Usei arquivo da pasta oficial, não de posts anteriores</li>
+      <li><div class="ico"></div>As cores do logotipo não foram alteradas</li>
+      <li><div class="ico"></div>Não combinei o logo com outros logotipos sem aprovação</li>
+    </ul>
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <span class="icon">🙋</span>
+    <p><strong>Dúvidas?</strong> Se algum caso de uso não está coberto neste manual ou você precisa de uma nova variação, sempre consulte o coordenador de comunicação <em>antes</em> de criar. É mais rápido do que refazer depois.</p>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+</main>
+
+<footer>
+  <strong>Assembly of God Ireland Ministry</strong> &nbsp;·&nbsp; Manual de Uso do Logotipo &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Janeiro 2026<br>
+  <span style="font-size:11px;margin-top:8px;display:block;">Uma Igreja · Uma Família · Lugar de Transformação</span>
+</footer>
+
+</body>
+</html>

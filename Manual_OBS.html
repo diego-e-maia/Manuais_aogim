@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBS Setup Guide — Igreja</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark: #8B6914;
+    --navy: #0D1B2A;
+    --navy-mid: #152232;
+    --navy-light: #1E2E42;
+    --navy-card: #1A2840;
+    --white: #F5F0E8;
+    --muted: #8A9BB0;
+    --green: #3DAA72;
+    --red: #D95F5F;
+    --blue: #4A90D9;
+    --purple: #8B5CF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(160deg, #0D1B2A 0%, #1a2840 60%, #0D1B2A 100%);
+    border-bottom: 2px solid var(--gold-dark);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-dark);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 620px;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+  }
+  .badge {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ---- NAV ---- */
+  .toc {
+    background: var(--navy-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 960px;
+    margin: 40px auto;
+  }
+  .toc h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .toc-item:hover { background: rgba(201,168,76,0.1); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    min-width: 24px;
+  }
+  .toc-label { font-size: 14px; }
+
+  /* ---- MAIN LAYOUT ---- */
+  .content { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 20px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .section-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .icon {
+    width: 20px; height: 20px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+
+  /* ---- STEP LIST ---- */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex; gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    min-width: 24px;
+    padding-top: 3px;
+  }
+  .step-text { font-size: 15px; color: var(--white); }
+  .step-text strong { color: var(--gold-light); }
+  .step-text code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-light);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  /* ---- SCENE TABLE ---- */
+  .scene-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .scene-grid .sh {
+    background: rgba(201,168,76,0.15);
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .scene-grid .sc {
+    background: var(--navy-mid);
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .scene-grid .sc:nth-child(4n+2) { background: rgba(255,255,255,0.03); }
+
+  /* ---- SOURCE TABLE ---- */
+  .source-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .source-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .source-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+  .source-table tr:hover td { background: rgba(201,168,76,0.04); }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-green { background: rgba(61,170,114,0.2); color: var(--green); border: 1px solid rgba(61,170,114,0.3); }
+  .tag-blue  { background: rgba(74,144,217,0.2); color: var(--blue);  border: 1px solid rgba(74,144,217,0.3); }
+  .tag-red   { background: rgba(217,95,95,0.2);  color: var(--red);   border: 1px solid rgba(217,95,95,0.3); }
+  .tag-gold  { background: rgba(201,168,76,0.15); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+  .tag-purple{ background: rgba(139,92,246,0.2);  color: #a78bfa;    border: 1px solid rgba(139,92,246,0.3); }
+
+  /* ---- HIGHLIGHT BOX ---- */
+  .highlight {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.06);
+    padding: 14px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .highlight.tip { border-color: var(--green); background: rgba(61,170,114,0.06); }
+  .highlight.warn { border-color: var(--red); background: rgba(217,95,95,0.06); }
+
+  /* ---- SETTINGS TABLE ---- */
+  .settings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .settings-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: rgba(30,46,66,0.9);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .settings-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .settings-table td:first-child { color: var(--muted); }
+  .settings-table td:last-child { color: var(--gold-light); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .settings-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ---- FLOW DIAGRAM ---- */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .flow-node {
+    background: var(--navy-card);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    color: var(--gold);
+    font-size: 18px;
+    padding: 0 8px;
+  }
+
+  /* ---- LAYER DIAGRAM ---- */
+  .layers {
+    display: flex; flex-direction: column; gap: 4px;
+    margin: 16px 0;
+  }
+  .layer {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.07);
+    font-size: 14px;
+  }
+  .layer-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 28px;
+  }
+  .layer-name { flex: 1; font-weight: 600; }
+  .layer-note { font-size: 12px; color: var(--muted); }
+  .l1 { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.2); }
+  .l2 { background: rgba(74,144,217,0.05); border-color: rgba(74,144,217,0.15); }
+  .l3 { background: rgba(61,170,114,0.05); border-color: rgba(61,170,114,0.15); }
+  .l4 { background: rgba(139,92,246,0.05); border-color: rgba(139,92,246,0.15); }
+  .l5 { background: rgba(217,95,95,0.05);  border-color: rgba(217,95,95,0.15); }
+
+  /* ---- CHECKLIST ---- */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 7px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(201,168,76,0.4);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ---- TWO COL ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 40px 0;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer span { color: var(--gold); }
+
+  /* ═══ UNIFIED NAV ═══ */
+  :root {
+    --gold:       #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark:  #8B6914;
+    --gold-glow:  rgba(201,168,76,0.15);
+    --navy:       #0D1B2A;
+    --navy-mid:   #132235;
+    --navy-card:  #1A2840;
+    --navy-light: #1E3050;
+    --white:      #F5F0E8;
+    --muted:      #7A8BA0;
+    --border:     rgba(201,168,76,0.18);
+  }
+  .aog-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+    padding: 0 36px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Inter', 'DM Sans', 'Source Sans 3', sans-serif;
+  }
+  .aog-nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .aog-nav-brand img { height: 32px; width: auto; }
+  .aog-nav-brand-text {
+    font-size: 13px; font-weight: 600; color: #E8CC7A;
+    line-height: 1.2;
+  }
+  .aog-nav-brand-text span {
+    display: block; font-size: 10px; font-weight: 400;
+    color: #7A8BA0; letter-spacing: 0.06em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .aog-nav-links {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .aog-nav-links a {
+    color: #7A8BA0; text-decoration: none;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .aog-nav-links a:hover { color: #E8CC7A; background: rgba(201,168,76,0.1); }
+  .aog-nav-links a.active { color: #C9A84C; }
+  .aog-nav-divider {
+    width: 1px; height: 28px;
+    background: rgba(201,168,76,0.18);
+    margin: 0 8px;
+  }
+  .aog-nav-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #7A8BA0; font-size: 12px; text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 4px 12px; border-radius: 4px;
+    transition: all 0.2s; font-weight: 500;
+  }
+  .aog-nav-back:hover { color: #E8CC7A; border-color: rgba(201,168,76,0.4); }
+  .aog-footer {
+    background: #0D1B2A;
+    border-top: 1px solid rgba(201,168,76,0.18);
+    padding: 40px 40px;
+    text-align: center;
+    font-family: 'Inter', 'DM Sans', 'Source Sans 3', sans-serif;
+  }
+  .aog-footer img {
+    height: 44px; width: auto; margin: 0 auto 14px; display: block;
+    filter: drop-shadow(0 4px 16px rgba(201,168,76,0.18));
+  }
+  .aog-footer-name {
+    font-family: 'Cormorant Garamond', 'Fraunces', 'Playfair Display', Georgia, serif;
+    font-size: 20px; font-weight: 700; color: #E8CC7A; margin-bottom: 4px;
+  }
+  .aog-footer-links {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .aog-footer-links a {
+    font-size: 12px; color: #7A8BA0; text-decoration: none; transition: color 0.2s;
+  }
+  .aog-footer-links a:hover { color: #E8CC7A; }
+  .aog-footer-copy {
+    font-size: 11px; color: rgba(122,139,160,0.45);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; margin-top: 6px;
+  }
+  /* push content below fixed nav */
+  body > *:not(.aog-nav) { margin-top: 0; }
+  /* Add top padding to first element after nav */
+
+
+  /* nav clearance */ body > *:nth-child(2) { padding-top: 80px !important; }
+  .hero { padding-top: 100px !important; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- ═══ UNIFIED NAV ═══ -->
+<nav class="aog-nav">
+  <a href="index.html" class="aog-nav-brand">
+    <img src="Novo_Logo-01.png" alt="Assembly of God Ireland">
+    <div class="aog-nav-brand-text">
+      Assembly of God
+      <span>Ireland Ministry · Media Dept.</span>
+    </div>
+  </a>
+  <div class="aog-nav-links">
+    <a href="Manual_OBS.html" id="link-obs" class="active">📡 OBS</a>
+    <a href="manual_holyrics.html" id="link-holyrics">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html" id="link-social">📸 Social Media</a>
+    <a href="manual_identidade_visual.html" id="link-identidade">🎨 Identidade Visual</a>
+    <div class="aog-nav-divider"></div>
+    <a href="index.html" class="aog-nav-back">← Início</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">📡 Guia Técnico Completo</div>
+    <h1>Configuração <span>OBS Studio</span><br>para Transmissão de Cultos</h1>
+    <p>Roteiro completo para transmissão ao vivo no YouTube e Facebook, com integração Holyrics, legendas, ofertas, marca d'água e estreia com contagem regressiva.</p>
+    <div class="hero-badges">
+      <span class="badge">🎥 OBS Studio</span>
+      <span class="badge">⛪ Holyrics</span>
+      <span class="badge">▶️ YouTube</span>
+      <span class="badge">📘 Facebook</span>
+      <span class="badge">🇮🇪 Irlanda</span>
+      <span class="badge">EN · PT · ES</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc" style="padding: 28px 32px; margin: 40px auto; max-width: 960px;">
+  <h2>📋 Índice</h2>
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item"><span class="toc-num">01</span><span class="toc-label">Instalação e Requisitos</span></a>
+    <a href="#s2" class="toc-item"><span class="toc-num">02</span><span class="toc-label">Configurações de Vídeo e Áudio</span></a>
+    <a href="#s3" class="toc-item"><span class="toc-num">03</span><span class="toc-label">Estrutura de Cenas</span></a>
+    <a href="#s4" class="toc-item"><span class="toc-num">04</span><span class="toc-label">Integração com Holyrics</span></a>
+    <a href="#s5" class="toc-item"><span class="toc-num">05</span><span class="toc-label">Legendas e Lower Thirds</span></a>
+    <a href="#s6" class="toc-item"><span class="toc-num">06</span><span class="toc-label">Cena de Oferta (QR + Banco)</span></a>
+    <a href="#s7" class="toc-item"><span class="toc-num">07</span><span class="toc-label">Marca d'Água (Logo)</span></a>
+    <a href="#s8" class="toc-item"><span class="toc-num">08</span><span class="toc-label">Transmissão Simultânea YT + FB</span></a>
+    <a href="#s9" class="toc-item"><span class="toc-num">09</span><span class="toc-label">Estreia com Contagem Regressiva</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">Checklist do Dia do Culto</span></a>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <h2>Instalação e Requisitos</h2>
+      <div class="section-sub">Software, hardware e plugins necessários</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="icon">💻</span> Hardware Mínimo Recomendado</div>
+      <table class="settings-table">
+        <tr><td>Processador</td><td>Intel i5/i7 10ª geração ou AMD Ryzen 5</td></tr>
+        <tr><td>RAM</td><td>16 GB</td></tr>
+        <tr><td>GPU</td><td>NVIDIA GTX 1060 ou superior</td></tr>
+        <tr><td>Armazenamento</td><td>SSD com 50 GB livres</td></tr>
+        <tr><td>Internet Upload</td><td>Mínimo 10 Mbps (ideal: 20+ Mbps)</td></tr>
+        <tr><td>SO</td><td>Windows 10/11 (recomendado)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> Software Necessário</div>
+      <ul class="steps">
+        <li><span class="step-n">→</span><span class="step-text"><strong>OBS Studio</strong> — obsproject.com (versão mais recente)</span></li>
+        <li><span class="step-n">→</span><span class="step-text"><strong>Holyrics</strong> — holyrics.com.br</span></li>
+        <li><span class="step-n">→</span><span class="step-text"><strong>OBS-NDI Plugin</strong> — para receber imagem do Holyrics</span></li>
+        <li><span class="step-n">→</span><span class="step-text"><strong>obs-websocket</strong> — controle remoto (já incluído no OBS 28+)</span></li>
+        <li><span class="step-n">→</span><span class="step-text"><strong>StreamFX</strong> — efeitos visuais avançados (opcional)</span></li>
+        <li><span class="step-n">→</span><span class="step-text"><strong>NDI Tools</strong> — newtek.com/ndi (runtime NDI)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight tip">
+    💡 <strong>Dica:</strong> Se o computador do OBS é o mesmo do Holyrics, use <strong>Captura de Janela</strong> ao invés de NDI — é mais simples e sem latência. NDI é ideal quando os computadores são separados em rede.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <h2>Configurações de Vídeo e Áudio</h2>
+      <div class="section-sub">Configurações → Saída, Vídeo e Áudio</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎬</span> Configurações → Vídeo</div>
+    <table class="settings-table">
+      <thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead>
+      <tr><td>Resolução Base (Canvas)</td><td>1920x1080</td></tr>
+      <tr><td>Resolução de Saída</td><td>1920x1080</td></tr>
+      <tr><td>FPS</td><td>30 (ou 25 para compatibilidade PAL europeia)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📤</span> Configurações → Saída → Streaming</div>
+    <table class="settings-table">
+      <thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead>
+      <tr><td>Codificador</td><td>NVIDIA NVENC H.264 (se disponível) ou x264</td></tr>
+      <tr><td>Taxa de bits</td><td>4500–6000 Kbps (1080p30)</td></tr>
+      <tr><td>Keyframe Interval</td><td>2 segundos</td></tr>
+      <tr><td>Perfil</td><td>High</td></tr>
+      <tr><td>Preset</td><td>Quality (NVENC) / veryfast (x264)</td></tr>
+      <tr><td>Buffer</td><td>0 (sem buffer)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔊</span> Configurações → Áudio</div>
+    <table class="settings-table">
+      <thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead>
+      <tr><td>Taxa de amostragem</td><td>48 kHz</td></tr>
+      <tr><td>Canais</td><td>Stereo</td></tr>
+      <tr><td>Taxa de bits de áudio</td><td>160 Kbps</td></tr>
+      <tr><td>Dispositivo Mic/Aux</td><td>Mesa de som (interface de áudio USB)</td></tr>
+    </table>
+    <div class="highlight" style="margin-top:12px;">
+      🎚️ <strong>Filtros de áudio recomendados</strong> (clique com botão direito na fonte de áudio): <strong>Compressor</strong> → Threshold: -18dB | <strong>Limitador</strong> → Threshold: -3dB | <strong>Filtro de Ruído</strong> para ambientes com eco.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <h2>Estrutura de Cenas</h2>
+      <div class="section-sub">Organização das cenas no OBS para o culto completo</div>
+    </div>
+  </div>
+
+  <p style="color: var(--muted); margin-bottom: 20px; font-size: 15px;">Crie uma coleção de cenas chamada <code style="font-family: 'JetBrains Mono'; background: rgba(201,168,76,0.1); padding: 2px 8px; border-radius: 4px; color: var(--gold-light);">Culto — Igreja</code> com as seguintes cenas:</p>
+
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <table class="source-table">
+      <thead>
+        <tr>
+          <th style="width:30%">Nome da Cena</th>
+          <th style="width:45%">Uso</th>
+          <th style="width:25%">Tipo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🕐 ESTREIA / Aguarde</strong></td>
+          <td>Contagem regressiva antes do culto</td>
+          <td><span class="tag tag-purple">Pré-culto</span></td>
+        </tr>
+        <tr>
+          <td><strong>🎵 LOUVOR Principal</strong></td>
+          <td>Câmera principal + Holyrics (letras)</td>
+          <td><span class="tag tag-blue">Ao Vivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>🎵 LOUVOR Wide</strong></td>
+          <td>Câmera aberta do palco durante louvor</td>
+          <td><span class="tag tag-blue">Ao Vivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>📖 PREGAÇÃO</strong></td>
+          <td>Pastor/Pregador em destaque</td>
+          <td><span class="tag tag-blue">Ao Vivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>📖 TEXTO BÍBLICO</strong></td>
+          <td>Câmera + overlay de texto bíblico do Holyrics</td>
+          <td><span class="tag tag-blue">Ao Vivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>👤 CONVIDADO / Lower Third</strong></td>
+          <td>Câmera + legenda com nome/título do convidado</td>
+          <td><span class="tag tag-blue">Ao Vivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>📢 AVISOS</strong></td>
+          <td>Slides de avisos do Holyrics ou imagem fixa</td>
+          <td><span class="tag tag-green">Info</span></td>
+        </tr>
+        <tr>
+          <td><strong>💰 OFERTA</strong></td>
+          <td>Câmera + dados bancários + QR Code</td>
+          <td><span class="tag tag-gold">Especial</span></td>
+        </tr>
+        <tr>
+          <td><strong>📹 INTERVALO / BRB</strong></td>
+          <td>Imagem/vídeo loop "voltamos em breve"</td>
+          <td><span class="tag tag-red">Pausa</span></td>
+        </tr>
+        <tr>
+          <td><strong>🎬 ENCERRAMENTO</strong></td>
+          <td>Tela final com logo e agradecimento</td>
+          <td><span class="tag tag-purple">Final</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight">
+    📌 <strong>Dica de organização:</strong> Use o <strong>Studio Mode</strong> (botão "Modo Estúdio" no OBS) para pré-visualizar a próxima cena antes de trocar. Isso evita cortes acidentais ao vivo.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <h2>Integração com Holyrics</h2>
+      <div class="section-sub">Capturando letras, textos bíblicos, avisos e imagens do Holyrics</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔗</span> Método A — Captura de Janela (mesmo PC)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">No Holyrics: <strong>Configurações → Apresentação</strong> → Ativar modo <strong>Janela</strong> (não tela cheia)</span></li>
+      <li><span class="step-n">02</span><span class="step-text">No OBS: Clique em <code>+</code> em Fontes → <strong>Captura de Janela</strong></span></li>
+      <li><span class="step-n">03</span><span class="step-text">Selecione a janela do <strong>Holyrics</strong> na lista</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Marque <strong>"Capturar cursor"</strong>: NÃO | <strong>Compatibilidade</strong>: ativar se a janela aparecer preta</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Redimensione para <code>1920x1080</code> e posicione sobre a câmera nas cenas desejadas</span></li>
+      <li><span class="step-n">06</span><span class="step-text">Configure fundo do Holyrics como <strong>preto sólido (#000000)</strong> e use filtro <strong>Chroma Key</strong> ou <strong>Color Key</strong> no OBS para deixar o fundo transparente</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌐</span> Método B — NDI (PCs separados em rede)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Instale o <strong>NDI Tools</strong> em ambos os PCs</span></li>
+      <li><span class="step-n">02</span><span class="step-text">No Holyrics: <strong>Configurações → NDI</strong> → Ativar saída NDI</span></li>
+      <li><span class="step-n">03</span><span class="step-text">No PC do OBS: instale o plugin <strong>obs-ndi</strong></span></li>
+      <li><span class="step-n">04</span><span class="step-text">No OBS: Fontes → <code>+</code> → <strong>NDI Source</strong> → selecione o nome da fonte Holyrics</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Certifique-se que ambos os PCs estão na <strong>mesma rede local</strong> (recomendado: cabo ethernet)</span></li>
+    </ul>
+  </div>
+
+  <div class="highlight tip">
+    ✅ <strong>Configuração do Holyrics para transparência:</strong> Vá em Apresentação → Plano de fundo → Cor sólida preta. No OBS, adicione filtro <strong>Luma Key</strong> ou <strong>Color Key</strong> na fonte Holyrics com a cor preta selecionada. Assim apenas o texto e elementos ficam visíveis.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <h2>Legendas e Lower Thirds (Convidados)</h2>
+      <div class="section-sub">Exibindo nome e título de convidados, pregadores e líderes</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎨</span> Camadas da Cena "CONVIDADO"</div>
+    <div class="layers">
+      <div class="layer l1"><span class="layer-num">TOPO</span><span class="layer-name">🏷️ Lower Third — Nome do Convidado</span><span class="layer-note">Texto GDI+ ou Browser Source HTML</span></div>
+      <div class="layer l2"><span class="layer-num">↕</span><span class="layer-name">📺 Fonte Holyrics (textos/bíblia)</span><span class="layer-note">Transparente via Color Key</span></div>
+      <div class="layer l3"><span class="layer-num">↕</span><span class="layer-name">🖼️ Logo Marca d'Água</span><span class="layer-note">Canto superior direito, ~10% opacidade</span></div>
+      <div class="layer l4"><span class="layer-num">↕</span><span class="layer-name">📷 Câmera Principal</span><span class="layer-note">Captura de vídeo — câmera ao vivo</span></div>
+      <div class="layer l5"><span class="layer-num">BASE</span><span class="layer-name">🎨 Plano de Fundo (fallback)</span><span class="layer-note">Cor sólida preta</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">✍️</span> Opção 1 — Lower Third com Texto GDI+ (simples)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Na cena, clique em <code>+</code> → <strong>Texto (GDI+)</strong></span></li>
+      <li><span class="step-n">02</span><span class="step-text">Fonte: <strong>Montserrat Bold</strong> 38px | Cor: Branco | Outline: Preto 2px</span></li>
+      <li><span class="step-n">03</span><span class="step-text">Posição: <strong>inferior esquerdo</strong>, aproximadamente x=60, y=880</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Crie uma segunda fonte de texto menor (24px) para o <strong>título/cargo</strong> abaixo do nome</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Adicione uma <strong>Fonte de Cor</strong> (retângulo semitransparente) por trás dos textos como fundo</span></li>
+      <li><span class="step-n">06</span><span class="step-text">Agrupe as fontes e crie uma <strong>Hotkey</strong> para mostrar/ocultar o grupo com um atalho de teclado</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌐</span> Opção 2 — Lower Third com Browser Source HTML (profissional)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">No OBS: Fontes → <code>+</code> → <strong>Navegador (Browser Source)</strong></span></li>
+      <li><span class="step-n">02</span><span class="step-text">Resolução: <code>1920x1080</code> | Marque <strong>"Cor de fundo transparente"</strong></span></li>
+      <li><span class="step-n">03</span><span class="step-text">URL: aponte para um arquivo HTML local com animação de entrada/saída (exemplo abaixo)</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Use o plugin <strong>obs-websocket</strong> + um dashboard web para atualizar o nome em tempo real sem reiniciar a fonte</span></li>
+    </ul>
+    <div class="highlight" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8;">
+      <strong style="color: var(--gold-light);">Exemplo de Lower Third HTML animado:</strong><br><br>
+      &lt;div id="lt" style="position:fixed; bottom:80px; left:60px; background:rgba(0,0,0,0.7); padding:12px 24px; border-left:4px solid #C9A84C; animation:slideIn 0.5s ease;"&gt;<br>
+      &nbsp;&nbsp;&lt;div style="color:#fff; font:bold 36px Montserrat"&gt;Rev. João Silva&lt;/div&gt;<br>
+      &nbsp;&nbsp;&lt;div style="color:#C9A84C; font:500 22px Montserrat"&gt;Pastor Sênior — Dublin&lt;/div&gt;<br>
+      &lt;/div&gt;
+    </div>
+  </div>
+
+  <div class="highlight warn">
+    ⚠️ <strong>Dica para convidados internacionais:</strong> Prepare os lower thirds com antecedência e salve como <strong>cenas separadas</strong> (ex: "LT — Pastor João", "LT — Missionária Maria") para ativar rapidamente durante o culto.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <h2>Cena de Oferta — QR Code e Dados Bancários</h2>
+      <div class="section-sub">Exibindo informações de doação de forma clara e profissional</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">💳</span> Composição da Cena "OFERTA"</div>
+    <div class="layers">
+      <div class="layer l1"><span class="layer-num">TOPO</span><span class="layer-name">📷 Câmera (ao fundo, desfocada)</span><span class="layer-note">Opacidade ~40% para dar atmosfera</span></div>
+      <div class="layer l2"><span class="layer-num">↕</span><span class="layer-name">🖼️ Imagem do QR Code</span><span class="layer-note">PNG/SVG — lado direito da tela</span></div>
+      <div class="layer l3"><span class="layer-num">↕</span><span class="layer-name">🏦 Dados bancários (Texto ou Imagem)</span><span class="layer-note">IBAN, BIC/SWIFT, Nome da conta</span></div>
+      <div class="layer l4"><span class="layer-num">↕</span><span class="layer-name">🎨 Background artístico da oferta</span><span class="layer-note">Imagem pré-criada no Canva/PS</span></div>
+      <div class="layer l5"><span class="layer-num">BASE</span><span class="layer-name">🖼️ Logo da Igreja centralizado</span><span class="layer-note">Versão clara/dourada</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📐</span> Como montar a cena passo a passo</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Crie a arte de fundo no <strong>Canva</strong> em 1920x1080px com fundo escuro, logo, versículo sobre oferta e espaço para dados bancários</span></li>
+      <li><span class="step-n">02</span><span class="step-text">Gere o <strong>QR Code</strong> em qr-code-generator.com — aponte para o link de doação (Revolut, PayPal, GiveLively, etc.) — salve em PNG com fundo branco</span></li>
+      <li><span class="step-n">03</span><span class="step-text">No OBS, crie a cena <code>OFERTA</code> e adicione como fonte: <strong>Imagem</strong> → selecione a arte de fundo</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Adicione outra fonte <strong>Imagem</strong> → QR Code. Posicione no canto direito (ex: 1400x200, tamanho ~450x450px)</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Adicione fonte <strong>Texto GDI+</strong> com os dados bancários:<br>
+        <em>Nome: Igreja [Nome] | IBAN: IE00 XXXX 0000 0000 | BIC: XXXXIE2D</em>
+      </span></li>
+      <li><span class="step-n">06</span><span class="step-text">Adicione o <strong>Logo</strong> da igreja em marca d'água no topo (ver Seção 7)</span></li>
+      <li><span class="step-n">07</span><span class="step-text">Opcionalmente, adicione a câmera do pastor orando, com <strong>opacidade reduzida</strong> como elemento emocional de fundo</span></li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="highlight tip">
+      💡 <strong>Dica Revolut:</strong> O Revolut gera QR Code automático para receber pagamentos. Use o link de pagamento da conta da igreja.
+    </div>
+    <div class="highlight">
+      📱 <strong>3 idiomas:</strong> Crie 3 versões da cena de oferta (PT/EN/ES) ou use um slide do Holyrics com texto nas 3 línguas rotacionando.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 7 -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <h2>Marca d'Água — Logotipo da Igreja</h2>
+      <div class="section-sub">Logo permanente em todas as transmissões</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🏷️</span> Configuração do Logo como Marca d'Água Global</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Prepare o logo em <strong>PNG com fundo transparente</strong> (arquivo .png com alpha), tamanho ~180x180px</span></li>
+      <li><span class="step-n">02</span><span class="step-text">No OBS, vá em <strong>Ferramentas → Scripts</strong> ou use o recurso de <strong>Fonte Global</strong>: adicione o logo em cada cena, OU use uma <strong>Cena Aninhada</strong> como overlay</span></li>
+      <li><span class="step-n">03</span><span class="step-text"><strong>Método recomendado — Cena Aninhada:</strong> Crie uma cena chamada <code>_OVERLAY_GLOBAL</code> e adicione apenas o logo nela</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Em cada cena principal (louvor, pregação, etc.), adicione a cena <code>_OVERLAY_GLOBAL</code> como fonte no topo da lista de fontes</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Na fonte do logo: <strong>clique direito → Filtros → Cor de Contraste</strong> ou ajuste <strong>Opacidade para 20–30%</strong> (sutil, não intrusivo)</span></li>
+      <li><span class="step-n">06</span><span class="step-text">Posição ideal: <strong>canto superior direito</strong> a ~30px das bordas</span></li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    🎯 <strong>Opacidade ideal:</strong> Entre 15% e 25% para o logo. Suficientemente visível para identificar a igreja, sem distrair do conteúdo principal. Versão branca do logo funciona melhor para marca d'água.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 8 -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <h2>Transmissão Simultânea — YouTube + Facebook</h2>
+      <div class="section-sub">Transmitir para dois destinos ao mesmo tempo</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔀</span> Método — Restream.io (mais simples)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Crie conta gratuita em <strong>restream.io</strong></span></li>
+      <li><span class="step-n">02</span><span class="step-step">Conecte sua conta do <strong>YouTube</strong> e <strong>Facebook</strong> ao Restream</span></li>
+      <li><span class="step-n">03</span><span class="step-text">No Restream, copie o <strong>RTMP URL</strong> e <strong>Stream Key</strong></span></li>
+      <li><span class="step-n">04</span><span class="step-text">No OBS: <strong>Configurações → Transmissão</strong> → Serviço: <code>Personalizado</code></span></li>
+      <li><span class="step-n">05</span><span class="step-text">Cole a URL e Key do Restream → OBS transmite para um destino, Restream distribui para YouTube e Facebook automaticamente</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚙️</span> Método — Múltiplas Saídas no OBS (sem serviço externo)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">No OBS: <strong>Configurações → Saída</strong> → mude para modo <strong>Avançado</strong></span></li>
+      <li><span class="step-n">02</span><span class="step-text">Aba <strong>Streaming</strong>: configure com a RTMP key do YouTube</span></li>
+      <li><span class="step-n">03</span><span class="step-text">Instale o plugin <strong>Multiple RTMP Outputs</strong> (disponível no OBS Forum)</span></li>
+      <li><span class="step-n">04</span><span class="step-text">No plugin, adicione a segunda saída com a RTMP key do Facebook</span></li>
+      <li><span class="step-n">05</span><span class="step-text">Ao iniciar a transmissão, ambas as saídas serão ativadas simultaneamente</span></li>
+    </ul>
+    <div class="highlight warn" style="margin-top:12px;">
+      ⚠️ <strong>Atenção ao upload:</strong> Transmitir para dois destinos consome o dobro de banda. Com 6000 Kbps por destino, você precisa de ~12+ Mbps de upload estável. Verifique sua conexão antes.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔑</span> Obtendo as RTMP Keys</div>
+    <div class="two-col">
+      <div>
+        <p style="color: var(--gold); font-weight: 700; margin-bottom: 8px;">▶️ YouTube</p>
+        <ul class="steps" style="font-size:14px;">
+          <li><span class="step-n">→</span><span class="step-text">YouTube Studio → <strong>Ir ao Vivo</strong></span></li>
+          <li><span class="step-n">→</span><span class="step-text">Criar transmissão → Copiar <strong>URL do servidor</strong> + <strong>Chave de stream</strong></span></li>
+          <li><span class="step-n">→</span><span class="step-text">URL: <code>rtmp://a.rtmp.youtube.com/live2</code></span></li>
+        </ul>
+      </div>
+      <div>
+        <p style="color: #4267B2; font-weight: 700; margin-bottom: 8px;">📘 Facebook</p>
+        <ul class="steps" style="font-size:14px;">
+          <li><span class="step-n">→</span><span class="step-text">Facebook → <strong>Vídeo ao Vivo</strong> na Página da Igreja</span></li>
+          <li><span class="step-n">→</span><span class="step-text">Usar software de transmissão → Copiar <strong>Chave de streaming</strong></span></li>
+          <li><span class="step-n">→</span><span class="step-text">URL: <code>rtmps://live-api-s.facebook.com:443/rtmp/</code></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 9 -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <h2>Estreia no YouTube com Contagem Regressiva</h2>
+      <div class="section-sub">Recurso "Estreia" do YouTube com tela de espera profissional</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎬</span> Opção A — Pré-gravado: Estreia do YouTube (Premier)</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">No YouTube Studio: <strong>Criar → Upload de vídeo</strong> → envie o vídeo do culto ou do louvor de espera</span></li>
+      <li><span class="step-n">02</span><span class="step-text">Nas configurações do vídeo: selecione <strong>"Definir como Estreia"</strong></span></li>
+      <li><span class="step-n">03</span><span class="step-text">Escolha data e hora do culto → o YouTube automaticamente cria uma <strong>tela de contagem regressiva</strong></span></li>
+      <li><span class="step-n">04</span><span class="step-text">Compartilhe o link previamente para que a congregação possa dar "Lembrar-me"</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📡</span> Opção B — Ao Vivo: Cena de Espera no OBS</div>
+    <ul class="steps">
+      <li><span class="step-n">01</span><span class="step-text">Crie a cena <code>🕐 ESTREIA / Aguarde</code> no OBS</span></li>
+      <li><span class="step-n">02</span><span class="step-text">Adicione como fonte: <strong>Imagem ou Vídeo em loop</strong> — arte de fundo da espera (1920x1080)</span></li>
+      <li><span class="step-n">03</span><span class="step-text">Adicione fonte <strong>Navegador (Browser Source)</strong> apontando para uma página HTML de contagem regressiva</span></li>
+      <li><span class="step-n">04</span><span class="step-text">Adicione fonte <strong>Texto GDI+</strong> com mensagem de boas-vindas nos 3 idiomas</span></li>
+      <li><span class="step-n">05</span><span class="step-text">No YouTube: crie a transmissão com antecedência, com a <strong>miniatura personalizada</strong> e descrição com o link de oferta</span></li>
+      <li><span class="step-n">06</span><span class="step-text">Inicie o OBS e a transmissão 15–30 minutos antes do culto, deixando na cena de espera</span></li>
+      <li><span class="step-n">07</span><span class="step-text">No horário marcado, transite para a cena <code>LOUVOR Principal</code></span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⏱️</span> Código HTML — Contagem Regressiva para Browser Source</div>
+    <div style="background: rgba(0,0,0,0.4); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; color: #a8d8a0; overflow-x: auto;">
+&lt;!DOCTYPE html&gt;<br>
+&lt;html&gt;&lt;head&gt;<br>
+&lt;style&gt;<br>
+&nbsp;body{margin:0;background:transparent;display:flex;justify-content:center;align-items:flex-end;height:100vh;padding-bottom:120px;font-family:Montserrat,sans-serif;}<br>
+&nbsp;#cd{text-align:center;}<br>
+&nbsp;#time{font-size:80px;font-weight:900;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.8);}<br>
+&nbsp;#label{font-size:20px;color:#C9A84C;letter-spacing:4px;text-transform:uppercase;margin-top:8px;}<br>
+&lt;/style&gt;<br>
+&lt;/head&gt;&lt;body&gt;<br>
+&lt;div id="cd"&gt;<br>
+&nbsp;&lt;div id="time"&gt;--:--:--&lt;/div&gt;<br>
+&nbsp;&lt;div id="label"&gt;O culto começa em&lt;/div&gt;<br>
+&lt;/div&gt;<br>
+&lt;script&gt;<br>
+&nbsp;// Defina a data/hora do culto:<br>
+&nbsp;const target = new Date("2025-01-19T10:30:00");<br>
+&nbsp;function update(){<br>
+&nbsp;&nbsp;const diff = target - new Date();<br>
+&nbsp;&nbsp;if(diff &lt;= 0){document.getElementById("time").innerText="AO VIVO!";return;}<br>
+&nbsp;&nbsp;const h=Math.floor(diff/3600000).toString().padStart(2,"0");<br>
+&nbsp;&nbsp;const m=Math.floor((diff%3600000)/60000).toString().padStart(2,"0");<br>
+&nbsp;&nbsp;const s=Math.floor((diff%60000)/1000).toString().padStart(2,"0");<br>
+&nbsp;&nbsp;document.getElementById("time").innerText=h+":"+m+":"+s;<br>
+&nbsp;}<br>
+&nbsp;setInterval(update,1000);update();<br>
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+    </div>
+    <div class="highlight tip" style="margin-top:12px;">
+      💾 Salve este código como <code>countdown.html</code> e aponte o Browser Source do OBS para o caminho local do arquivo. Atualize a data/hora do culto a cada semana.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 10 -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <h2>Checklist do Dia do Culto</h2>
+      <div class="section-sub">Sequência de verificações antes e durante a transmissão</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="icon">🕐</span> 60–30 min antes</div>
+      <ul class="checklist">
+        <li><span class="check"></span>Ligar todos os equipamentos e aguardar estabilizar</li>
+        <li><span class="check"></span>Verificar conexão de internet (speed test: upload &gt;10Mbps)</li>
+        <li><span class="check"></span>Abrir Holyrics e carregar o roteiro do culto</li>
+        <li><span class="check"></span>Verificar se câmeras estão sendo capturadas no OBS</li>
+        <li><span class="check"></span>Testar áudio: verificar níveis da mesa de som no OBS</li>
+        <li><span class="check"></span>Verificar keys de streaming do YouTube e Facebook</li>
+        <li><span class="check"></span>Atualizar data/hora no arquivo countdown.html</li>
+        <li><span class="check"></span>Confirmar nome dos convidados nos lower thirds</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📡</span> 30–15 min antes</div>
+      <ul class="checklist">
+        <li><span class="check"></span>Iniciar transmissão no OBS (cena ESTREIA ativa)</li>
+        <li><span class="check"></span>Verificar stream no YouTube Studio: vídeo e áudio chegando</li>
+        <li><span class="check"></span>Verificar stream no Facebook: vídeo e áudio chegando</li>
+        <li><span class="check"></span>Compartilhar link da transmissão nos grupos de WhatsApp</li>
+        <li><span class="check"></span>Confirmar com equipe do palco que áudio está OK</li>
+        <li><span class="check"></span>Verificar marca d'água (logo) aparecendo corretamente</li>
+        <li><span class="check"></span>Fazer gravação local ativada (Settings → Saída → Gravação)</li>
+        <li><span class="check"></span>Confirmar com operador do Holyrics sobre slides</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⛪</span> Durante o Culto — Sequência de Cenas</div>
+    <div class="flow" style="flex-wrap: wrap;">
+      <div class="flow-node">🕐 Espera/CR</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">🎵 Louvor</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">📢 Avisos</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">💰 Oferta</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">👤 Convidado</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">📖 Pregação</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">🎵 Louvor Final</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">🎬 Encerramento</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⌨️</span> Atalhos de Teclado Recomendados (Hotkeys)</div>
+    <table class="settings-table">
+      <thead><tr><th>Tecla</th><th>Ação</th></tr></thead>
+      <tr><td>F1</td><td>Cena: ESTREIA / Aguarde</td></tr>
+      <tr><td>F2</td><td>Cena: LOUVOR Principal</td></tr>
+      <tr><td>F3</td><td>Cena: PREGAÇÃO</td></tr>
+      <tr><td>F4</td><td>Cena: OFERTA</td></tr>
+      <tr><td>F5</td><td>Cena: AVISOS</td></tr>
+      <tr><td>F6</td><td>Cena: CONVIDADO / Lower Third</td></tr>
+      <tr><td>F7</td><td>Cena: INTERVALO / BRB</td></tr>
+      <tr><td>F8</td><td>Cena: ENCERRAMENTO</td></tr>
+      <tr><td>Ctrl+D</td><td>Mostrar/Ocultar Lower Third (nome do convidado)</td></tr>
+      <tr><td>Ctrl+M</td><td>Mutar/Desmutar microfone</td></tr>
+    </table>
+    <div class="highlight tip" style="margin-top:12px;">
+      💡 Configure os atalhos em: <strong>Configurações → Atalhos de Teclado</strong> no OBS. Use um <strong>Stream Deck</strong> ou aplicativo de controle remoto para facilitar as transições ao vivo.
+    </div>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<!-- ═══ UNIFIED FOOTER ═══ -->
+<div class="aog-footer">
+  <img src="Novo_Logo-01.png" alt="Assembly of God Ireland Ministry">
+  <div class="aog-footer-name">Assembly of God — Ireland Ministry</div>
+  <div class="aog-footer-sub">Departamento de Mídia · Dublin, Irlanda</div>
+  <div class="aog-footer-links">
+    <a href="index.html">🏠 Início</a>
+    <a href="Manual_OBS.html">📡 OBS Studio</a>
+    <a href="manual_holyrics.html">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html">📸 Social Media</a>
+    <a href="manual_identidade_visual.html">🎨 Identidade Visual</a>
+  </div>
+  <div class="aog-footer-copy">EN · PT · ES &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Assembly of God Ireland Ministry</div>
+</div>
+  <div style="font-size:13px;color:#7A8BA0;margin-bottom:4px;">Departamento de Mídia · Dublin, Irlanda</div>
+  <div class="aog-footer-links">
+    <a href="index.html">🏠 Início</a>
+    <a href="Manual_OBS.html">📡 OBS Studio</a>
+    <a href="manual_holyrics.html">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html">📸 Social Media</a>
+    <a href="manual_identidade_visual.html">🎨 Identidade Visual</a>
+  </div>
+  <div class="aog-footer-copy">EN · PT · ES &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Assembly of God Ireland Ministry</div>
+</div>
+
+
+</body>
+</html>

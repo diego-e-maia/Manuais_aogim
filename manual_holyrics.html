@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Holyrics — Igreja Evangélica Irlanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0D2240;
+    --blue:    #1B4F8A;
+    --sky:     #2E86C1;
+    --gold:    #C9861A;
+    --gold-lt: #F5DFA0;
+    --cream:   #F8F4ED;
+    --white:   #FFFFFF;
+    --gray:    #8A8E97;
+    --dark:    #1A1C22;
+    --green:   #1A6B3C;
+    --red:     #9B2B2B;
+    --surface: #F0EDE6;
+    --border:  #D8D3C9;
+
+    --ui-bg:      #1E2433;
+    --ui-panel:   #252C3E;
+    --ui-panel2:  #2C3449;
+    --ui-border:  #3A4560;
+    --ui-accent:  #4A9EE0;
+    --ui-text:    #C8D4E8;
+    --ui-muted:   #6B7A99;
+    --ui-green:   #3DBE72;
+    --ui-yellow:  #F5C542;
+    --ui-red:     #E05050;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(44,100,170,.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,134,26,.12) 0%, transparent 60%);
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,134,26,.15);
+    border: 1px solid rgba(201,134,26,.35);
+    color: var(--gold-lt);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold-lt); }
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 40px;
+  }
+  .lang-pills {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { color: rgba(255,255,255,.45); font-size: 12px; }
+  .hero-meta-item strong { color: rgba(255,255,255,.8); font-size: 22px; display: block; font-family: 'Fraunces', serif; font-weight: 600; }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 60px 60px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── MAIN INTERFACE MOCKUP ── */
+  .holyrics-main-ui {
+    width: 100%;
+    max-width: 560px;
+    background: var(--ui-bg);
+    border-radius: 14px;
+    border: 1px solid var(--ui-border);
+    box-shadow:
+      0 40px 80px rgba(0,0,0,.6),
+      0 0 0 1px rgba(255,255,255,.04) inset;
+    overflow: hidden;
+    font-family: 'DM Mono', monospace;
+  }
+  .ui-titlebar {
+    background: #141824;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .ui-dots { display: flex; gap: 6px; }
+  .ui-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .ui-dot.r { background: var(--ui-red); }
+  .ui-dot.y { background: var(--ui-yellow); }
+  .ui-dot.g { background: var(--ui-green); }
+  .ui-title-text { color: var(--ui-muted); font-size: 11px; margin-left: 8px; letter-spacing: .05em; }
+
+  .ui-menubar {
+    background: #181E2E;
+    padding: 0 16px;
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .ui-menu-item {
+    color: var(--ui-muted);
+    font-size: 11px;
+    padding: 7px 10px;
+    cursor: pointer;
+    border-radius: 4px 4px 0 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ui-menu-item:hover, .ui-menu-item.active { color: var(--ui-text); background: rgba(255,255,255,.05); }
+
+  .ui-body {
+    display: grid;
+    grid-template-columns: 180px 1fr 160px;
+    height: 340px;
+  }
+  .ui-sidebar {
+    background: var(--ui-panel);
+    border-right: 1px solid var(--ui-border);
+    padding: 8px;
+    overflow: hidden;
+  }
+  .ui-sidebar-title {
+    color: var(--ui-muted);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 8px 8px 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+  .ui-song-item {
+    background: rgba(255,255,255,.03);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px 9px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .ui-song-item.active {
+    background: rgba(74,158,224,.12);
+    border-color: rgba(74,158,224,.3);
+  }
+  .ui-song-item:hover:not(.active) { background: rgba(255,255,255,.05); }
+  .ui-song-name {
+    color: var(--ui-text);
+    font-size: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ui-song-lang {
+    color: var(--ui-muted);
+    font-size: 9px;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 2px;
+  }
+  .ui-song-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .ui-main {
+    background: var(--ui-bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ui-main-toolbar {
+    background: #1A2035;
+    border-bottom: 1px solid var(--ui-border);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ui-btn {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    color: var(--ui-text);
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ui-btn.primary { background: rgba(74,158,224,.2); border-color: rgba(74,158,224,.4); color: #7DC8F8; }
+  .ui-btn.live { background: rgba(61,190,114,.15); border-color: rgba(61,190,114,.35); color: #3DBE72; }
+  .ui-btn.live::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-green); animation: blink 1.2s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .ui-slide-preview {
+    flex: 1;
+    background: #0D1020;
+    border: 1px solid #2A3350;
+    margin: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .ui-slide-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(30,50,90,.6) 0%, transparent 70%);
+  }
+  .ui-slide-pt {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    padding: 0 12px;
+    line-height: 1.3;
+  }
+  .ui-slide-en {
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,220,160,.75);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    padding: 0 12px;
+    line-height: 1.4;
+  }
+  .ui-slide-divider {
+    width: 60%;
+    height: 1px;
+    background: rgba(255,255,255,.15);
+    margin: 8px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ui-panel-right {
+    background: var(--ui-panel);
+    border-left: 1px solid var(--ui-border);
+    padding: 8px;
+    overflow: hidden;
+  }
+  .ui-label {
+    color: var(--ui-muted);
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 6px 4px 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+  .ui-strophe {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .ui-strophe.active {
+    background: rgba(74,158,224,.15);
+    border-color: rgba(74,158,224,.35);
+  }
+  .ui-strophe-name { color: var(--ui-muted); font-size: 9px; font-family: 'DM Sans',sans-serif; }
+  .ui-strophe-text { color: var(--ui-text); font-size: 9px; font-family: 'DM Sans',sans-serif; line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .ui-statusbar {
+    background: #141824;
+    border-top: 1px solid var(--ui-border);
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ui-status-item { color: var(--ui-muted); font-size: 9px; font-family: 'DM Sans',sans-serif; display: flex; align-items: center; gap: 6px; }
+  .ui-status-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* ── NAV SIDEBAR ── */
+  .page-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .toc-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 48px 0 48px 0;
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .toc-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 20px;
+    padding: 0 24px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 24px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    border-left: 2px solid transparent;
+    transition: all .18s;
+    cursor: pointer;
+  }
+  .toc-link:hover { color: var(--blue); background: rgba(27,79,138,.04); border-left-color: rgba(27,79,138,.3); }
+  .toc-link.active { color: var(--blue); font-weight: 600; border-left-color: var(--blue); background: rgba(27,79,138,.06); }
+  .toc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); }
+
+  /* ── CONTENT ── */
+  .content-area {
+    padding: 64px 0 64px 64px;
+  }
+
+  .chapter {
+    margin-bottom: 80px;
+    scroll-margin-top: 40px;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .chapter-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    background: rgba(201,134,26,.08);
+    border: 1px solid rgba(201,134,26,.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .chapter-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .chapter-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue) 0%, transparent 100%);
+    margin-bottom: 32px;
+    border-radius: 1px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    margin: 40px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 22px;
+    background: var(--gold);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p.body-text {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 720px;
+    margin-bottom: 16px;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    max-width: 760px;
+  }
+  .callout-tip { background: rgba(27,79,138,.06); border: 1px solid rgba(27,79,138,.15); }
+  .callout-warn { background: rgba(201,134,26,.07); border: 1px solid rgba(201,134,26,.2); }
+  .callout-success { background: rgba(26,107,60,.06); border: 1px solid rgba(26,107,60,.18); }
+  .callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .callout-body {}
+  .callout-label { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .callout-tip .callout-label { color: var(--blue); }
+  .callout-warn .callout-label { color: var(--gold); }
+  .callout-success .callout-label { color: var(--green); }
+  .callout-text { font-size: 14px; color: #555; line-height: 1.6; }
+
+  /* ── STEPS ── */
+  .steps { list-style: none; margin: 20px 0; max-width: 720px; }
+  .steps li {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+    color: #444;
+    align-items: flex-start;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── BULLETS ── */
+  .bullets { list-style: none; margin: 16px 0; max-width: 720px; }
+  .bullets li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 14.5px;
+    color: #444;
+  }
+  .bullets li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    max-width: 780px;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .data-table th {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .04em;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 11px 16px;
+    color: #444;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: rgba(0,0,0,.018); }
+
+  /* ── MOCKUP WRAPPER ── */
+  .mockup-wrapper {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+    max-width: 860px;
+  }
+  .mockup-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(44,100,170,.3) 0%, transparent 70%);
+  }
+  .mockup-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mockup-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+
+  /* ── KEYBOARD SHORTCUTS ── */
+  .shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    max-width: 780px;
+  }
+  .shortcut-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  kbd {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 rgba(0,0,0,.4);
+    flex-shrink: 0;
+  }
+  .shortcut-desc { font-size: 13.5px; color: #444; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin: 16px 0; max-width: 720px; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 14.5px;
+    color: #444;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .chk-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chk-box.done { background: var(--green); border-color: var(--green); }
+  .chk-box.done::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+
+  /* ── WORKFLOW TABLE ── */
+  .workflow-table { max-width: 780px; }
+  .workflow-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 180px;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .workflow-row:last-child { border-bottom: none; }
+  .workflow-cell {
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #444;
+    border-right: 1px solid var(--border);
+  }
+  .workflow-cell:last-child { border-right: none; }
+  .workflow-day {
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+  }
+  .workflow-resp { color: var(--blue); font-size: 13px; font-weight: 600; }
+  .workflow-header { background: var(--navy); border-radius: 10px 10px 0 0; overflow: hidden; }
+  .workflow-header .workflow-cell { color: white; font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+  .workflow-body { border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; }
+  .workflow-body .workflow-row:nth-child(odd) .workflow-cell { background: rgba(0,0,0,.015); }
+
+  /* ── BADGES ── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin: 2px;
+  }
+  .tag-blue { background: rgba(27,79,138,.1); color: var(--blue); border: 1px solid rgba(27,79,138,.2); }
+  .tag-gold { background: rgba(201,134,26,.1); color: var(--gold); border: 1px solid rgba(201,134,26,.2); }
+  .tag-green { background: rgba(26,107,60,.1); color: var(--green); border: 1px solid rgba(26,107,60,.2); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+    margin: 48px 0;
+  }
+
+  /* ── VERSE CALLOUT ── */
+  .verse-callout {
+    border-left: 4px solid var(--gold);
+    padding: 20px 24px;
+    background: rgba(201,134,26,.04);
+    border-radius: 0 12px 12px 0;
+    margin: 32px 0;
+    max-width: 600px;
+  }
+  .verse-text { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; font-style: italic; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+  .verse-ref { font-size: 13px; color: var(--gray); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.4);
+    text-align: center;
+    padding: 40px;
+    font-size: 13px;
+    margin-top: 0;
+  }
+  .page-footer strong { color: rgba(255,255,255,.7); }
+
+  /* ── ANIMATIONS ── */
+  .chapter { animation: fadeUp .5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── BIBLE MOCKUP ── */
+  .bible-ui {
+    width: 100%;
+    max-width: 540px;
+    background: var(--ui-bg);
+    border-radius: 12px;
+    border: 1px solid var(--ui-border);
+    overflow: hidden;
+    font-family: 'DM Mono', monospace;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .bible-search-bar {
+    background: #181E2E;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ui-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bible-input {
+    flex: 1;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--ui-text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 6px;
+  }
+  .bible-version-badge {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .bible-pt { background: rgba(0,130,200,.2); color: #7DC8F8; border: 1px solid rgba(0,130,200,.3); }
+  .bible-en { background: rgba(61,190,114,.15); color: #3DBE72; border: 1px solid rgba(61,190,114,.3); }
+
+  .bible-verse-display {
+    padding: 24px;
+    background: #0D1020;
+    min-height: 140px;
+    position: relative;
+  }
+  .bible-verse-ref { font-size: 10px; color: var(--ui-muted); font-family: 'DM Sans',sans-serif; margin-bottom: 10px; letter-spacing: .06em; }
+  .bible-verse-pt { font-size: 15px; color: white; font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.5; margin-bottom: 10px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .bible-verse-en { font-size: 12px; color: rgba(245,220,160,.8); font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; line-height: 1.5; border-top: 1px solid rgba(255,255,255,.1); padding-top: 10px; }
+  .bible-actions { background: #181E2E; padding: 10px 16px; display: flex; gap: 8px; border-top: 1px solid var(--ui-border); }
+
+  /* ── WALLPAPER MOCKUP ── */
+  .wallpaper-ui {
+    width: 100%;
+    background: var(--ui-bg);
+    border-radius: 12px;
+    border: 1px solid var(--ui-border);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .wallpaper-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 16px; }
+  .wallpaper-thumb {
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .wallpaper-thumb.active { border-color: var(--ui-accent); }
+  .wallpaper-thumb-img { width: 100%; height: 100%; object-fit: cover; }
+  .wallpaper-thumb-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.7));
+    color: white;
+    font-size: 8px;
+    padding: 8px 6px 5px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wp-grad-1 { background: linear-gradient(135deg, #1a2a5e 0%, #0a0a1a 100%); }
+  .wp-grad-2 { background: linear-gradient(135deg, #2C3E50 0%, #4CA1AF 100%); }
+  .wp-grad-3 { background: linear-gradient(135deg, #1a3a2a 0%, #0a1a10 100%); }
+  .wp-grad-4 { background: linear-gradient(135deg, #3a2020 0%, #1a0a0a 100%); }
+  .wp-grad-5 { background: linear-gradient(135deg, #1a1a3a 0%, #0a0a20 100%); }
+  .wp-grad-6 { background: linear-gradient(135deg, #2a1a3a 0%, #150a20 100%); }
+  .wp-grad-7 { background: linear-gradient(135deg, #3a3010 0%, #1a1500 100%); }
+  .wp-grad-8 { background: linear-gradient(135deg, #1a3a3a 0%, #0a1a1a 100%); }
+
+  .wallpaper-controls {
+    background: #181E2E;
+    border-top: 1px solid var(--ui-border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wp-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ui-text);
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wp-slider {
+    width: 80px;
+    height: 4px;
+    background: rgba(255,255,255,.15);
+    border-radius: 2px;
+    position: relative;
+  }
+  .wp-slider-fill { width: 40%; height: 100%; background: var(--ui-accent); border-radius: 2px; }
+
+  /* ── VOLUNTEER MOCKUP ── */
+  .vol-ui {
+    width: 100%;
+    background: var(--ui-bg);
+    border-radius: 12px;
+    border: 1px solid var(--ui-border);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .vol-header { background: #181E2E; padding: 12px 16px; border-bottom: 1px solid var(--ui-border); display: flex; align-items: center; justify-content: space-between; }
+  .vol-month { color: var(--ui-text); font-size: 13px; font-family: 'DM Sans',sans-serif; font-weight: 600; }
+  .vol-list { padding: 8px; }
+  .vol-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.05);
+  }
+  .vol-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .vol-name { font-size: 12px; font-family: 'DM Sans',sans-serif; color: var(--ui-text); font-weight: 500; }
+  .vol-role { font-size: 10px; color: var(--ui-muted); font-family: 'DM Sans',sans-serif; }
+  .vol-badge {
+    font-size: 9px;
+    font-family: 'DM Sans',sans-serif;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .vol-confirmed { background: rgba(61,190,114,.15); color: #3DBE72; border: 1px solid rgba(61,190,114,.3); }
+  .vol-pending { background: rgba(245,197,66,.12); color: var(--ui-yellow); border: 1px solid rgba(245,197,66,.25); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    .page-layout { grid-template-columns: 1fr; padding: 0 20px; }
+    .toc-sidebar { display: none; }
+    .content-area { padding: 40px 0; }
+  }
+  @media (max-width: 600px) {
+    .ui-body { grid-template-columns: 1fr; }
+    .ui-sidebar, .ui-panel-right { display: none; }
+    .shortcuts-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL PROGRESS ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--sky));
+    z-index: 9999;
+    transition: width .1s linear;
+    width: 0%;
+  }
+
+  /* ── STICKY NAV ── */
+  .sticky-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(13,34,64,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    transform: translateY(-100%);
+    transition: transform .25s ease;
+  }
+  .sticky-nav.visible { transform: translateY(0); }
+  .sticky-nav-title { font-family: 'Fraunces', serif; font-weight: 600; color: white; font-size: 16px; }
+  .sticky-nav-lang { display: flex; gap: 8px; }
+  .sticky-lang-pill { font-size: 11px; color: rgba(255,255,255,.5); background: rgba(255,255,255,.07); padding: 4px 10px; border-radius: 6px; }
+
+  /* ═══ UNIFIED NAV ═══ */
+  :root {
+    --gold:       #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark:  #8B6914;
+    --gold-glow:  rgba(201,168,76,0.15);
+    --navy:       #0D1B2A;
+    --navy-mid:   #132235;
+    --navy-card:  #1A2840;
+    --navy-light: #1E3050;
+    --white:      #F5F0E8;
+    --muted:      #7A8BA0;
+    --border:     rgba(201,168,76,0.18);
+  }
+  .aog-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+    padding: 0 36px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Inter', 'DM Sans', 'Source Sans 3', sans-serif;
+  }
+  .aog-nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .aog-nav-brand img { height: 32px; width: auto; }
+  .aog-nav-brand-text {
+    font-size: 13px; font-weight: 600; color: #E8CC7A;
+    line-height: 1.2;
+  }
+  .aog-nav-brand-text span {
+    display: block; font-size: 10px; font-weight: 400;
+    color: #7A8BA0; letter-spacing: 0.06em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .aog-nav-links {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .aog-nav-links a {
+    color: #7A8BA0; text-decoration: none;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .aog-nav-links a:hover { color: #E8CC7A; background: rgba(201,168,76,0.1); }
+  .aog-nav-links a.active { color: #C9A84C; }
+  .aog-nav-divider {
+    width: 1px; height: 28px;
+    background: rgba(201,168,76,0.18);
+    margin: 0 8px;
+  }
+  .aog-nav-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #7A8BA0; font-size: 12px; text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 4px 12px; border-radius: 4px;
+    transition: all 0.2s; font-weight: 500;
+  }
+  .aog-nav-back:hover { color: #E8CC7A; border-color: rgba(201,168,76,0.4); }
+  .aog-footer {
+    background: #0D1B2A;
+    border-top: 1px solid rgba(201,168,76,0.18);
+    padding: 40px 40px;
+    text-align: center;
+    font-family: 'Inter', 'DM Sans', 'Source Sans 3', sans-serif;
+  }
+  .aog-footer img {
+    height: 44px; width: auto; margin: 0 auto 14px; display: block;
+    filter: drop-shadow(0 4px 16px rgba(201,168,76,0.18));
+  }
+  .aog-footer-name {
+    font-family: 'Cormorant Garamond', 'Fraunces', 'Playfair Display', Georgia, serif;
+    font-size: 20px; font-weight: 700; color: #E8CC7A; margin-bottom: 4px;
+  }
+  .aog-footer-links {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .aog-footer-links a {
+    font-size: 12px; color: #7A8BA0; text-decoration: none; transition: color 0.2s;
+  }
+  .aog-footer-links a:hover { color: #E8CC7A; }
+  .aog-footer-copy {
+    font-size: 11px; color: rgba(122,139,160,0.45);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; margin-top: 6px;
+  }
+  /* push content below fixed nav */
+  body > *:not(.aog-nav) { margin-top: 0; }
+  /* Add top padding to first element after nav */
+
+
+  /* nav clearance */ body > *:nth-child(2) { padding-top: 80px !important; }
+  .hero { padding-top: 100px !important; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- ═══ UNIFIED NAV ═══ -->
+<nav class="aog-nav">
+  <a href="index.html" class="aog-nav-brand">
+    <img src="Novo_Logo-01.png" alt="Assembly of God Ireland">
+    <div class="aog-nav-brand-text">
+      Assembly of God
+      <span>Ireland Ministry · Media Dept.</span>
+    </div>
+  </a>
+  <div class="aog-nav-links">
+    <a href="Manual_OBS.html" id="link-obs">📡 OBS</a>
+    <a href="manual_holyrics.html" id="link-holyrics" class="active">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html" id="link-social">📸 Social Media</a>
+    <a href="manual_identidade_visual.html" id="link-identidade">🎨 Identidade Visual</a>
+    <div class="aog-nav-divider"></div>
+    <a href="index.html" class="aog-nav-back">← Início</a>
+  </div>
+</nav>
+
+
+<div id="progress-bar"></div>
+
+<nav class="sticky-nav" id="stickyNav">
+  <div class="sticky-nav-title">Manual Holyrics — Igreja Evangélica Irlanda</div>
+  <div class="sticky-nav-lang">
+    <span class="sticky-lang-pill">🇧🇷 PT</span>
+    <span class="sticky-lang-pill">🇬🇧 EN</span>
+    <span class="sticky-lang-pill">🇪🇸 ES</span>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span>⛪</span>
+      Departamento de Mídia • Uso Interno
+    </div>
+    <h1>Holy<span>rics</span></h1>
+    <div class="hero-sub">Manual de Operação e Boas Práticas</div>
+    <div class="lang-pills">
+      <div class="lang-pill">🇧🇷 Português</div>
+      <div class="lang-pill">🇬🇧 English</div>
+      <div class="lang-pill">🇪🇸 Español</div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>11</strong>Capítulos</div>
+      <div class="hero-meta-item"><strong>3</strong>Congregações</div>
+      <div class="hero-meta-item"><strong>3</strong>Idiomas</div>
+      <div class="hero-meta-item"><strong>2025</strong>Irlanda</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Main Holyrics UI Mockup -->
+    <div class="holyrics-main-ui">
+      <div class="ui-titlebar">
+        <div class="ui-dots">
+          <div class="ui-dot r"></div>
+          <div class="ui-dot y"></div>
+          <div class="ui-dot g"></div>
+        </div>
+        <div class="ui-title-text">Holyrics 3.0 — Operador</div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <div class="ui-btn live">● AO VIVO</div>
+        </div>
+      </div>
+      <div class="ui-menubar">
+        <div class="ui-menu-item active">Arquivo</div>
+        <div class="ui-menu-item">Músicas</div>
+        <div class="ui-menu-item">Bíblia</div>
+        <div class="ui-menu-item">Mídia</div>
+        <div class="ui-menu-item">Escalas</div>
+        <div class="ui-menu-item">Config.</div>
+      </div>
+      <div class="ui-body">
+        <div class="ui-sidebar">
+          <div class="ui-sidebar-title">Fila do Culto</div>
+          <div class="ui-song-item">
+            <div class="ui-song-name">Pré-Culto</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#6B7A99"></span>Wallpaper Auto</div>
+          </div>
+          <div class="ui-song-item active">
+            <div class="ui-song-name">Grande é o Senhor</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#4A9EE0"></span>PT + EN</div>
+          </div>
+          <div class="ui-song-item">
+            <div class="ui-song-name">How Great Is Our God</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#4A9EE0"></span>EN + PT</div>
+          </div>
+          <div class="ui-song-item">
+            <div class="ui-song-name">João 3:16 (NVI)</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#3DBE72"></span>PT + EN</div>
+          </div>
+          <div class="ui-song-item">
+            <div class="ui-song-name">Mensagem: Fé</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#F5C542"></span>Apresentação</div>
+          </div>
+          <div class="ui-song-item">
+            <div class="ui-song-name">Oferta</div>
+            <div class="ui-song-lang"><span class="ui-song-dot" style="background:#6B7A99"></span>Imagem</div>
+          </div>
+        </div>
+
+        <div class="ui-main">
+          <div class="ui-main-toolbar">
+            <div class="ui-btn">⏮</div>
+            <div class="ui-btn primary">▶ ENVIAR</div>
+            <div class="ui-btn">⏭</div>
+            <div style="flex:1"></div>
+            <div class="ui-btn">PT+EN ▾</div>
+            <div class="ui-btn">F4</div>
+          </div>
+          <div class="ui-slide-preview">
+            <div class="ui-slide-pt">Grande és Tu, Senhor<br>e muito digno de louvor</div>
+            <div class="ui-slide-divider"></div>
+            <div class="ui-slide-en">How great is our God<br><em>sing how great is our God</em></div>
+          </div>
+        </div>
+
+        <div class="ui-panel-right">
+          <div class="ui-label">Estrofes</div>
+          <div class="ui-strophe">
+            <div class="ui-strophe-name">Verso 1</div>
+            <div class="ui-strophe-text">Senhor és santo...</div>
+          </div>
+          <div class="ui-strophe active">
+            <div class="ui-strophe-name">Coro</div>
+            <div class="ui-strophe-text">Grande és Tu...</div>
+          </div>
+          <div class="ui-strophe">
+            <div class="ui-strophe-name">Verso 2</div>
+            <div class="ui-strophe-text">Eterno Deus...</div>
+          </div>
+          <div class="ui-strophe">
+            <div class="ui-strophe-name">Ponte</div>
+            <div class="ui-strophe-text">Nome sobre...</div>
+          </div>
+          <div class="ui-strophe">
+            <div class="ui-strophe-name">Final</div>
+            <div class="ui-strophe-text">Aleluia...</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-statusbar">
+        <div class="ui-status-item">
+          <div class="ui-status-dot" style="background:var(--ui-green)"></div>Projeção ativa
+        </div>
+        <div class="ui-status-item">
+          <div class="ui-status-dot" style="background:var(--ui-accent)"></div>YouTube Live
+        </div>
+        <div class="ui-status-item" style="color:var(--ui-yellow)">
+          Grande é o Senhor — Coro
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MAIN LAYOUT ════ -->
+<div class="page-layout">
+
+  <!-- TOC SIDEBAR -->
+  <aside class="toc-sidebar">
+    <div class="toc-title">Índice</div>
+    <a class="toc-link" onclick="scrollTo('ch1')"><span class="toc-num">01</span>Introdução ao Holyrics</a>
+    <a class="toc-link" onclick="scrollTo('ch2')"><span class="toc-num">02</span>Configuração Multilíngue</a>
+    <a class="toc-link" onclick="scrollTo('ch3')"><span class="toc-num">03</span>Letras em Dois Idiomas</a>
+    <a class="toc-link" onclick="scrollTo('ch4')"><span class="toc-num">04</span>Textos Bíblicos</a>
+    <a class="toc-link" onclick="scrollTo('ch5')"><span class="toc-num">05</span>Imagens e Vídeos</a>
+    <a class="toc-link" onclick="scrollTo('ch6')"><span class="toc-num">06</span>Wallpaper Automático</a>
+    <a class="toc-link" onclick="scrollTo('ch7')"><span class="toc-num">07</span>Escala de Voluntários</a>
+    <a class="toc-link" onclick="scrollTo('ch8')"><span class="toc-num">08</span>Preparação do Culto</a>
+    <a class="toc-link" onclick="scrollTo('ch9')"><span class="toc-num">09</span>Controles Avançados</a>
+    <a class="toc-link" onclick="scrollTo('ch10')"><span class="toc-num">10</span>Atalhos de Teclado</a>
+    <a class="toc-link" onclick="scrollTo('ch11')"><span class="toc-num">11</span>Fluxo Semanal</a>
+  </aside>
+
+  <main class="content-area">
+
+    <!-- ══ CHAPTER 1 ══ -->
+    <article class="chapter" id="ch1">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 01</span>
+        <h2 class="chapter-title">Introdução ao Holyrics</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">O que é o Holyrics</h3>
+      <p class="body-text">O <strong>Holyrics</strong> é um software brasileiro de gerenciamento de apresentações desenvolvido especificamente para o contexto do culto cristão. Diferente de soluções genéricas como PowerPoint, ele integra letras de músicas, Bíblia, mídia, escalas de voluntários e comunicação interna em uma única plataforma.</p>
+      <p class="body-text">Para a nossa igreja na Irlanda — operando em três idiomas — o Holyrics oferece recursos nativos de exibição bilíngue que tornam o culto mais inclusivo para todos os membros, sejam anglófonos, lusófonos ou hispanófonos.</p>
+
+      <div class="callout callout-success">
+        <div class="callout-icon">✅</div>
+        <div class="callout-body">
+          <div class="callout-label">Principais vantagens para nossa realidade trilíngue</div>
+          <ul class="bullets" style="margin-top:8px">
+            <li>Exibição simultânea de letras em <strong>dois idiomas</strong> na mesma tela</li>
+            <li>Bíblia integrada com múltiplas versões em PT, EN e ES</li>
+            <li>Troca <strong>automática</strong> de wallpaper entre momentos do culto</li>
+            <li>Gestão de escala com notificações por <strong>WhatsApp</strong></li>
+            <li>Controle remoto via aplicativo móvel para líderes de louvor</li>
+            <li>Integração com transmissões ao vivo (YouTube e Facebook)</li>
+            <li>Sincronização em nuvem entre <strong>Dublin · Cork · Galway</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-title">Interface Geral</h3>
+      <p class="body-text">Ao abrir o Holyrics, você verá <strong>duas janelas</strong>: a do operador (onde você controla tudo) e a de apresentação (o que aparece na tela grande). Nunca feche a janela de apresentação durante o culto.</p>
+
+      <div class="mockup-wrapper">
+        <div class="mockup-label">Tela do Operador — Interface Principal</div>
+        <div style="position:relative;z-index:1">
+          <div class="holyrics-main-ui" style="max-width:100%">
+            <div class="ui-titlebar">
+              <div class="ui-dots"><div class="ui-dot r"></div><div class="ui-dot y"></div><div class="ui-dot g"></div></div>
+              <div class="ui-title-text">Holyrics 3.0 — Operador Principal</div>
+              <div style="margin-left:auto;display:flex;gap:6px">
+                <div class="ui-btn live">● AO VIVO</div>
+                <div class="ui-btn">📡 YouTube</div>
+              </div>
+            </div>
+            <div class="ui-menubar">
+              <div class="ui-menu-item">Arquivo</div><div class="ui-menu-item">Músicas</div><div class="ui-menu-item">Bíblia</div>
+              <div class="ui-menu-item">Mídia</div><div class="ui-menu-item">Escalas</div><div class="ui-menu-item active">Config.</div>
+            </div>
+            <div class="ui-body">
+              <div class="ui-sidebar">
+                <div class="ui-sidebar-title">① Fila do Culto</div>
+                <div class="ui-song-item"><div class="ui-song-name">Pré-Culto</div><div class="ui-song-lang"><span class="ui-song-dot" style="background:#6B7A99"></span>Wallpaper</div></div>
+                <div class="ui-song-item active"><div class="ui-song-name">Grande é o Senhor</div><div class="ui-song-lang"><span class="ui-song-dot" style="background:#4A9EE0"></span>PT + EN</div></div>
+                <div class="ui-song-item"><div class="ui-song-name">How Great Is Our God</div><div class="ui-song-lang"><span class="ui-song-dot" style="background:#4A9EE0"></span>EN + PT</div></div>
+                <div class="ui-song-item"><div class="ui-song-name">João 3:16 (NVI+NIV)</div><div class="ui-song-lang"><span class="ui-song-dot" style="background:#3DBE72"></span>Bíblia</div></div>
+                <div class="ui-song-item"><div class="ui-song-name">Mensagem</div><div class="ui-song-lang"><span class="ui-song-dot" style="background:#F5C542"></span>Apresentação</div></div>
+              </div>
+              <div class="ui-main">
+                <div class="ui-main-toolbar">
+                  <div style="font-size:9px;color:var(--ui-muted);font-family:'DM Sans',sans-serif;background:rgba(255,255,255,.04);padding:3px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.08)">② Controles</div>
+                  <div class="ui-btn">⏮</div><div class="ui-btn primary">▶ ENVIAR</div><div class="ui-btn">⏭</div>
+                  <div style="flex:1"></div>
+                  <div class="ui-btn">PT+EN ▾</div><div class="ui-btn">F4</div>
+                </div>
+                <div class="ui-slide-preview" style="margin:10px">
+                  <div style="position:absolute;top:8px;left:8px;font-size:9px;color:rgba(255,255,255,.3);font-family:'DM Sans',sans-serif;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:3px">③ Preview</div>
+                  <div class="ui-slide-pt">Grande és Tu, Senhor<br>e muito digno de louvor</div>
+                  <div class="ui-slide-divider"></div>
+                  <div class="ui-slide-en">How great is our God<br><em>sing how great is our God</em></div>
+                </div>
+              </div>
+              <div class="ui-panel-right">
+                <div class="ui-label">④ Estrofes</div>
+                <div class="ui-strophe"><div class="ui-strophe-name">Verso 1</div><div class="ui-strophe-text">Senhor és santo...</div></div>
+                <div class="ui-strophe active"><div class="ui-strophe-name">Coro</div><div class="ui-strophe-text">Grande és Tu...</div></div>
+                <div class="ui-strophe"><div class="ui-strophe-name">Verso 2</div><div class="ui-strophe-text">Eterno Deus...</div></div>
+                <div class="ui-strophe"><div class="ui-strophe-name">Ponte</div><div class="ui-strophe-text">Nome sobre...</div></div>
+              </div>
+            </div>
+            <div class="ui-statusbar">
+              <div class="ui-status-item"><div class="ui-status-dot" style="background:var(--ui-green)"></div>⑤ Projeção ativa</div>
+              <div class="ui-status-item"><div class="ui-status-dot" style="background:var(--ui-accent)"></div>YouTube Live</div>
+              <div class="ui-status-item" style="color:var(--ui-yellow)">Grande é o Senhor — Coro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:20px 0;max-width:760px">
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+          <div style="font-size:20px;margin-bottom:6px">①</div>
+          <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px">Fila do Culto</div>
+          <div style="font-size:12.5px;color:#666">Todos os itens do culto em ordem — músicas, bíblia, imagens</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+          <div style="font-size:20px;margin-bottom:6px">②</div>
+          <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px">Controles</div>
+          <div style="font-size:12.5px;color:#666">Avançar, voltar, enviar para a tela e selecionar idiomas</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+          <div style="font-size:20px;margin-bottom:6px">③</div>
+          <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px">Preview</div>
+          <div style="font-size:12.5px;color:#666">Visualização em tempo real do que está na tela da congregação</div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+          <div style="font-size:20px;margin-bottom:6px">④</div>
+          <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px">Estrofes</div>
+          <div style="font-size:12.5px;color:#666">Navegação entre versos, coro e ponte da música atual</div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Requisitos Técnicos</h3>
+      <table class="data-table">
+        <thead><tr><th>Componente</th><th>Mínimo</th><th>Recomendado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sistema Operacional</strong></td><td>Windows 10 (64-bit)</td><td>Windows 11 (64-bit)</td></tr>
+          <tr><td><strong>Processador</strong></td><td>Intel Core i5</td><td>Intel Core i7 / i9</td></tr>
+          <tr><td><strong>Memória RAM</strong></td><td>8 GB</td><td>16 GB</td></tr>
+          <tr><td><strong>Armazenamento</strong></td><td>HDD com 10 GB livres</td><td>SSD com 50 GB livres</td></tr>
+          <tr><td><strong>Placa de Vídeo</strong></td><td>1 saída de vídeo</td><td>2 saídas (operador + tela)</td></tr>
+          <tr><td><strong>Conexão</strong></td><td>4 Mbps</td><td>20+ Mbps para transmissão HD</td></tr>
+          <tr><td><strong>Download</strong></td><td colspan="2">holyrics.com — versão gratuita disponível</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 2 ══ -->
+    <article class="chapter" id="ch2">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 02</span>
+        <h2 class="chapter-title">Configuração Multilíngue</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">Configurar Idiomas no Sistema</h3>
+      <p class="body-text">O Holyrics permite que cada item — música, versículo, anúncio — tenha conteúdo em múltiplos idiomas. Antes de cadastrar qualquer conteúdo, configure os idiomas disponíveis:</p>
+
+      <ol class="steps">
+        <li><span class="step-num">1</span>Acesse: <strong>Configurações → Idiomas e Traduções</strong></li>
+        <li><span class="step-num">2</span>Clique em <strong>"Adicionar idioma"</strong></li>
+        <li><span class="step-num">3</span>Adicione: <strong>Português (pt-BR)</strong>, <strong>Inglês (en-US)</strong> e <strong>Espanhol (es-ES)</strong></li>
+        <li><span class="step-num">4</span>Defina o <strong>idioma principal da interface</strong> como Português</li>
+        <li><span class="step-num">5</span>Salve e reinicie o programa para aplicar as alterações</li>
+      </ol>
+
+      <h3 class="section-title">Modos de Exibição Bilíngue</h3>
+      <p class="body-text">Configure em: <strong>Configurações → Apresentação → Modo Bilíngue</strong>. Escolha o layout conforme o tamanho da tela de cada congregação:</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:20px 0">
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+          <div style="background:var(--navy);padding:14px 18px">
+            <div style="color:white;font-weight:700;font-size:14px">Split Screen</div>
+            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:3px">Tela dividida</div>
+          </div>
+          <div style="background:#0D1020;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;border-bottom:1px solid var(--border)">
+            <div style="flex:1;width:100%;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center">
+              <span style="color:white;font-family:'Fraunces',serif;font-size:10px;font-weight:600;text-align:center;padding:8px">Grande és Tu, Senhor</span>
+            </div>
+            <div style="flex:1;width:100%;display:flex;align-items:center;justify-content:center">
+              <span style="color:rgba(245,220,160,.8);font-family:'Fraunces',serif;font-size:8px;font-style:italic;text-align:center;padding:8px">How great is our God</span>
+            </div>
+          </div>
+          <div style="padding:14px 16px;font-size:13px;color:#555">Idioma 1 ocupa metade superior, idioma 2 ocupa metade inferior. <strong>Ideal para telas widescreen.</strong></div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+          <div style="background:var(--blue);padding:14px 18px">
+            <div style="color:white;font-weight:700;font-size:14px">Overlay</div>
+            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:3px">Sobreposto</div>
+          </div>
+          <div style="background:#0D1020;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;border-bottom:1px solid var(--border)">
+            <span style="color:white;font-family:'Fraunces',serif;font-size:13px;font-weight:600;text-align:center;padding:4px 12px">Grande és Tu, Senhor</span>
+            <span style="color:rgba(245,220,160,.75);font-family:'Fraunces',serif;font-size:9px;font-style:italic;margin-top:6px;text-align:center;padding:0 12px">How great is our God</span>
+          </div>
+          <div style="padding:14px 16px;font-size:13px;color:#555">Idioma principal em destaque, secundário menor abaixo. <strong>Ideal para telas menores.</strong></div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-label">Dica para nossa realidade trilíngue</div>
+          <div class="callout-text">Defina PT-BR como idioma principal. Para cada culto, selecione os dois idiomas a exibir — geralmente <strong>PT+EN</strong> para cultos gerais e <strong>PT+ES</strong> quando houver congregação hispanófona. Esta configuração pode ser alterada por culto, sem afetar o cadastro.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 3 ══ -->
+    <article class="chapter" id="ch3">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 03</span>
+        <h2 class="chapter-title">Letras de Músicas em Dois Idiomas</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">Cadastrar Músicas com Tradução</h3>
+      <p class="body-text">O Holyrics possui uma das maiores bibliotecas de músicas gospel em português. Para músicas em inglês e espanhol, cadastre manualmente ou importe. Veja o passo a passo:</p>
+
+      <ol class="steps">
+        <li><span class="step-num">1</span>Acesse: <strong>Músicas → Nova Música</strong> (ou pressione <kbd style="font-size:10px;padding:2px 7px">Ctrl+N</kbd>)</li>
+        <li><span class="step-num">2</span>Preencha o título no idioma original e o nome do autor / banda</li>
+        <li><span class="step-num">3</span>Insira a letra usando as tags de estrutura: <code style="background:var(--surface);padding:1px 6px;border-radius:3px;font-size:12px">[Verso 1]</code> <code style="background:var(--surface);padding:1px 6px;border-radius:3px;font-size:12px">[Coro]</code> <code style="background:var(--surface);padding:1px 6px;border-radius:3px;font-size:12px">[Ponte]</code></li>
+        <li><span class="step-num">4</span>Clique na aba <strong>"Tradução"</strong> e selecione o segundo idioma</li>
+        <li><span class="step-num">5</span>Cole ou digite a letra traduzida mantendo a mesma estrutura de estrofes</li>
+        <li><span class="step-num">6</span>Vincule cada estrofe original com sua tradução correspondente</li>
+        <li><span class="step-num">7</span>Salve e adicione tags descritivas para facilitar a busca</li>
+      </ol>
+
+      <!-- Song Edit Mockup -->
+      <div class="mockup-wrapper">
+        <div class="mockup-label">Tela de Cadastro de Música com Tradução</div>
+        <div style="position:relative;z-index:1;background:var(--ui-bg);border-radius:12px;border:1px solid var(--ui-border);overflow:hidden">
+          <div class="ui-titlebar">
+            <div class="ui-dots"><div class="ui-dot r"></div><div class="ui-dot y"></div><div class="ui-dot g"></div></div>
+            <div class="ui-title-text">Nova Música — Grande é o Senhor</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+            <div style="padding:16px;border-right:1px solid var(--ui-border)">
+              <div style="display:flex;gap:8px;margin-bottom:14px">
+                <div style="background:rgba(74,158,224,.2);border:1px solid rgba(74,158,224,.4);color:#7DC8F8;font-size:10px;padding:5px 12px;border-radius:5px;font-family:'DM Sans',sans-serif;font-weight:700">🇧🇷 Português (Original)</div>
+                <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ui-muted);font-size:10px;padding:5px 12px;border-radius:5px;font-family:'DM Sans',sans-serif">🇬🇧 English (Tradução)</div>
+              </div>
+              <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px;font-family:'DM Mono',monospace;font-size:10px;color:var(--ui-text);line-height:1.8">
+                <span style="color:#F5C542">[Verso 1]</span><br>
+                Senhor és santo<br>
+                És digno de louvor<br>
+                <br>
+                <span style="color:#4A9EE0">[Coro]</span><br>
+                <strong>Grande és Tu, Senhor</strong><br>
+                <strong>E muito digno de louvor</strong><br>
+                <br>
+                <span style="color:#F5C542">[Ponte]</span><br>
+                Nome sobre todo nome...
+              </div>
+            </div>
+            <div style="padding:16px">
+              <div style="display:flex;gap:8px;margin-bottom:14px">
+                <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ui-muted);font-size:10px;padding:5px 12px;border-radius:5px;font-family:'DM Sans',sans-serif">🇧🇷 Português</div>
+                <div style="background:rgba(61,190,114,.15);border:1px solid rgba(61,190,114,.3);color:#3DBE72;font-size:10px;padding:5px 12px;border-radius:5px;font-family:'DM Sans',sans-serif;font-weight:700">🇬🇧 English (Ativa)</div>
+              </div>
+              <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(245,220,160,.85);line-height:1.8">
+                <span style="color:#F5C542">[Verse 1]</span><br>
+                Lord, You are holy<br>
+                Worthy to be praised<br>
+                <br>
+                <span style="color:#4A9EE0">[Chorus]</span><br>
+                <strong>How great is our God</strong><br>
+                <strong>Sing how great is our God</strong><br>
+                <br>
+                <span style="color:#F5C542">[Bridge]</span><br>
+                Name above all names...
+              </div>
+            </div>
+          </div>
+          <div style="background:#181E2E;border-top:1px solid var(--ui-border);padding:10px 16px;display:flex;align-items:center;gap:8px">
+            <div style="font-size:10px;color:var(--ui-muted);font-family:'DM Sans',sans-serif;margin-right:8px">Tags:</div>
+            <div style="background:rgba(74,158,224,.12);border:1px solid rgba(74,158,224,.25);color:#7DC8F8;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'DM Sans',sans-serif">[PT]</div>
+            <div style="background:rgba(74,158,224,.12);border:1px solid rgba(74,158,224,.25);color:#7DC8F8;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'DM Sans',sans-serif">[EN]</div>
+            <div style="background:rgba(61,190,114,.1);border:1px solid rgba(61,190,114,.25);color:#3DBE72;font-size:9px;padding:3px 8px;border-radius:4px;font-family:'DM Sans',sans-serif">[Adoração]</div>
+            <div style="background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.25);color:var(--ui-yellow);font-size:9px;padding:3px 8px;border-radius:4px;font-family:'DM Sans',sans-serif">[Dublin]</div>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <div class="ui-btn">Cancelar</div>
+              <div class="ui-btn primary">✓ Salvar Música</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Sistema de Tags Recomendado</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;max-width:720px">
+        <span class="tag tag-blue">🇧🇷 PT</span><span class="tag tag-blue">🇬🇧 EN</span><span class="tag tag-blue">🇪🇸 ES</span>
+        <span class="tag tag-gold">Adoração</span><span class="tag tag-gold">Louvor</span><span class="tag tag-gold">Hino</span><span class="tag tag-gold">Infantil</span><span class="tag tag-gold">Comunhão</span><span class="tag tag-gold">Oferta</span>
+        <span class="tag tag-green">Lento</span><span class="tag tag-green">Médio</span><span class="tag tag-green">Agitado</span>
+        <span style="background:rgba(155,43,43,.1);color:var(--red);border:1px solid rgba(155,43,43,.2)" class="tag">Dublin</span>
+        <span style="background:rgba(155,43,43,.1);color:var(--red);border:1px solid rgba(155,43,43,.2)" class="tag">Cork</span>
+        <span style="background:rgba(155,43,43,.1);color:var(--red);border:1px solid rgba(155,43,43,.2)" class="tag">Galway</span>
+      </div>
+
+      <h3 class="section-title">Formatação Visual Recomendada</h3>
+      <table class="data-table">
+        <thead><tr><th>Elemento</th><th>Idioma Principal (PT)</th><th>Idioma Secundário (EN/ES)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fonte</strong></td><td>Arial ou Montserrat, 48–54pt</td><td>Arial, 34–38pt, itálico</td></tr>
+          <tr><td><strong>Cor do texto</strong></td><td>Branco (#FFFFFF)</td><td>Amarelo claro (#FFFACD)</td></tr>
+          <tr><td><strong>Sombra</strong></td><td>Escura, opacidade 80%</td><td>Média, opacidade 60%</td></tr>
+          <tr><td><strong>Alinhamento</strong></td><td>Centralizado</td><td>Centralizado</td></tr>
+          <tr><td><strong>Espaçamento</strong></td><td>Linha: 1.4 | Estrofe: 2.0</td><td>Linha: 1.3 | Estrofe: 1.8</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-label">Atalho rápido durante o culto</div>
+          <div class="callout-text">Pressione <kbd>F4</kbd> para alternar entre exibição bilíngue e somente idioma principal sem interromper a projeção.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 4 ══ -->
+    <article class="chapter" id="ch4">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 04</span>
+        <h2 class="chapter-title">Textos Bíblicos em Dois Idiomas</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">Versões Bíblicas Instaladas</h3>
+      <table class="data-table">
+        <thead><tr><th>Idioma</th><th>Versão Principal</th><th>Alternativa</th></tr></thead>
+        <tbody>
+          <tr><td>🇧🇷 Português</td><td><strong>NVI</strong> — Nova Versão Internacional</td><td>ARC — Almeida Revista e Corrigida</td></tr>
+          <tr><td>🇬🇧 English</td><td><strong>NIV</strong> — New International Version</td><td>ESV — English Standard Version</td></tr>
+          <tr><td>🇪🇸 Español</td><td><strong>NVI-ES</strong> — Nueva Versión Internacional</td><td>RVR60 — Reina-Valera 1960</td></tr>
+        </tbody>
+      </table>
+      <p class="body-text" style="margin-top:12px">Para instalar: <strong>Bíblia → Gerenciar Versões → Baixar</strong>. As versões ficam disponíveis offline após o download.</p>
+
+      <!-- Bible Mockup -->
+      <div class="mockup-wrapper">
+        <div class="mockup-label">Módulo Bíblia — Exibição Paralela (PT + EN)</div>
+        <div style="position:relative;z-index:1">
+          <div class="bible-ui">
+            <div class="bible-search-bar">
+              <div class="bible-version-badge bible-pt">NVI PT</div>
+              <input class="bible-input" value="João 3:16" readonly>
+              <div class="bible-version-badge bible-en">NIV EN</div>
+              <div class="ui-btn" style="font-size:10px">🔍</div>
+            </div>
+            <div class="bible-verse-display">
+              <div class="bible-verse-ref">JOÃO 3:16  |  JOHN 3:16</div>
+              <div class="bible-verse-pt">"Porque Deus amou o mundo de tal maneira que deu o seu Filho Unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."</div>
+              <div class="bible-verse-en">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</div>
+            </div>
+            <div class="bible-actions">
+              <div class="ui-btn primary">▶ Enviar para Tela</div>
+              <div class="ui-btn">◀ João 3:15</div>
+              <div class="ui-btn">João 3:17 ▶</div>
+              <div style="flex:1"></div>
+              <div class="ui-btn">+ Adicionar à Fila</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Exibir Versículo em Dois Idiomas</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Pressione <kbd>F6</kbd> para abrir o módulo Bíblia</li>
+        <li><span class="step-num">2</span>Selecione a versão principal (ex: <strong>NVI Português</strong>)</li>
+        <li><span class="step-num">3</span>Digite a referência: ex. <code style="background:var(--surface);padding:1px 6px;border-radius:3px;font-size:12px">João 3:16</code> ou busque por palavra-chave</li>
+        <li><span class="step-num">4</span>Clique em <strong>"Versão paralela"</strong> e escolha a segunda versão (ex: NIV English)</li>
+        <li><span class="step-num">5</span>Visualize o preview bilíngue no painel lateral</li>
+        <li><span class="step-num">6</span>Pressione <kbd>Enter</kbd> ou clique <strong>"Enviar para tela"</strong></li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-label">Busca rápida durante o culto</div>
+          <div class="callout-text"><kbd>Ctrl+B</kbd> abre a busca bíblica instantânea. Digite abreviado: <code style="font-size:12px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:3px">Jo 3:16</code>, <code style="font-size:12px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:3px">Sl 23:1</code>, <code style="font-size:12px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:3px">Rm 8:28</code>. Use as setas para navegar entre versículos adjacentes.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 5 ══ -->
+    <article class="chapter" id="ch5">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 05</span>
+        <h2 class="chapter-title">Imagens e Vídeos</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <p class="body-text">Todo arquivo de imagem e vídeo deve ser importado na <strong>biblioteca interna</strong> do Holyrics antes do culto. Isso evita buscas de última hora durante o serviço.</p>
+
+      <div class="callout callout-success">
+        <div class="callout-icon">📁</div>
+        <div class="callout-body">
+          <div class="callout-label">Estrutura de pastas recomendada</div>
+          <ul class="bullets" style="margin-top:8px">
+            <li><strong>Backgrounds</strong> → Adoração / Pregação / Avisos / Comunhão</li>
+            <li><strong>Videos</strong> → Abertura / Intervalo / Encerramento / Clipes</li>
+            <li><strong>Anuncios</strong> → Dublin / Cork / Galway / Geral</li>
+            <li><strong>Logos</strong> → Principal / Horizontal / Branco / Transparente</li>
+            <li><strong>Eventos</strong> → [Nome do Evento] → PT / EN / ES</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-title">Vídeos: Background vs Tela Cheia</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:20px 0">
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          <div style="background:#0D1020;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,50,120,.4),rgba(10,10,30,.6))"></div>
+            <div style="position:relative;text-align:center">
+              <div style="color:white;font-family:'Fraunces',serif;font-size:10px;font-weight:600">Grande és Tu, Senhor</div>
+              <div style="color:rgba(245,220,160,.7);font-family:'Fraunces',serif;font-size:8px;font-style:italic;margin-top:4px">How great is our God</div>
+            </div>
+            <div style="position:absolute;bottom:6px;right:8px;font-size:8px;color:rgba(255,255,255,.35);font-family:'DM Mono',monospace">VIDEO BG</div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:6px">Vídeo como Background</div>
+            <div style="font-size:13px;color:#555">O vídeo toca em loop no fundo enquanto letras são sobrepostas. Use motion backgrounds suaves para adoração.</div>
+          </div>
+        </div>
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          <div style="background:linear-gradient(135deg,#1a3a5a,#0a1a2a);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+            <div style="text-align:center">
+              <div style="color:white;font-size:16px;margin-bottom:6px">▶</div>
+              <div style="color:rgba(255,255,255,.6);font-size:9px;font-family:'DM Sans',sans-serif">Vídeo de abertura<br>em tela cheia</div>
+            </div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:6px">Vídeo em Tela Cheia</div>
+            <div style="font-size:13px;color:#555">Ocupa toda a tela sem sobreposição. Use para abertura do culto, transições e momentos especiais.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 6 ══ -->
+    <article class="chapter" id="ch6">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 06</span>
+        <h2 class="chapter-title">Wallpaper Automático</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <p class="body-text">O Holyrics permite criar <strong>playlists de wallpaper</strong> que trocam automaticamente em intervalos definidos — ideal para pré-culto, intervalo e encerramento.</p>
+
+      <!-- Wallpaper Mockup -->
+      <div class="mockup-wrapper">
+        <div class="mockup-label">Gerenciador de Playlists de Wallpaper</div>
+        <div style="position:relative;z-index:1">
+          <div class="wallpaper-ui">
+            <div style="background:#181E2E;padding:12px 16px;border-bottom:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between">
+              <div style="color:var(--ui-text);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:700">📋 Playlist: Pré-Culto Domingo</div>
+              <div style="display:flex;gap:8px">
+                <div class="ui-btn">+ Nova Playlist</div>
+                <div class="ui-btn primary">▶ Ativar</div>
+              </div>
+            </div>
+            <div class="wallpaper-grid">
+              <div class="wallpaper-thumb active">
+                <div class="wp-grad-1" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">⛪</div>
+                <div class="wallpaper-thumb-label">Boas-vindas</div>
+                <div style="position:absolute;top:4px;right:4px;background:var(--ui-accent);width:8px;height:8px;border-radius:50%"></div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-2" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">🙏</div>
+                <div class="wallpaper-thumb-label">Oração</div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-3" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">📅</div>
+                <div class="wallpaper-thumb-label">Próx. evento</div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-4" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">📱</div>
+                <div class="wallpaper-thumb-label">Redes sociais</div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-5" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">✝️</div>
+                <div class="wallpaper-thumb-label">Versículo</div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-6" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">🎵</div>
+                <div class="wallpaper-thumb-label">Adoração</div>
+              </div>
+              <div class="wallpaper-thumb">
+                <div class="wp-grad-7" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px">💰</div>
+                <div class="wallpaper-thumb-label">Oferta</div>
+              </div>
+              <div class="wallpaper-thumb" style="border:2px dashed rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center">
+                <div style="color:var(--ui-muted);font-size:20px">+</div>
+              </div>
+            </div>
+            <div class="wallpaper-controls">
+              <div class="wp-timer">
+                <span style="color:var(--ui-muted)">Intervalo:</span>
+                <div class="wp-slider"><div class="wp-slider-fill"></div></div>
+                <span style="color:var(--ui-accent);font-weight:700">15s</span>
+              </div>
+              <div class="wp-timer">
+                <span style="color:var(--ui-muted)">Transição:</span>
+                <span style="color:var(--ui-text)">Fade 1.5s</span>
+              </div>
+              <div class="wp-timer">
+                <span style="color:var(--ui-muted)">Loop:</span>
+                <span style="color:var(--ui-green)">✓ Ativado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Playlists por Momento do Culto</h3>
+      <table class="data-table">
+        <thead><tr><th>Momento</th><th>Tipo de Imagem</th><th>Intervalo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pré-culto</strong></td><td>Boas-vindas, avisos, próximos eventos</td><td>15s, 5–8 imagens em loop</td></tr>
+          <tr><td><strong>Louvor / Adoração</strong></td><td>Fundos suaves, natureza, motion backgrounds</td><td>30s ou vinculado à música</td></tr>
+          <tr><td><strong>Oferta</strong></td><td>Arte da oferta com texto bíblico</td><td>Estático durante a oferta</td></tr>
+          <tr><td><strong>Pregação</strong></td><td>Fundo neutro com tema/série da mensagem</td><td>Estático, controlado manualmente</td></tr>
+          <tr><td><strong>Encerramento</strong></td><td>Redes sociais, próximo culto, convites</td><td>20s, loop contínuo</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">⏰</div>
+        <div class="callout-body">
+          <div class="callout-label">Automação por horário</div>
+          <div class="callout-text">Configure playlists para ativar automaticamente em horários específicos. Ex: Playlist "Pré-Culto" das 09:45 às 10:00, Playlist "Encerramento" a partir das 11:45.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 7 ══ -->
+    <article class="chapter" id="ch7">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 07</span>
+        <h2 class="chapter-title">Escala de Voluntários</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <p class="body-text">O módulo de escala do Holyrics permite gerenciar todas as funções de mídia das três congregações de forma centralizada, com notificações automáticas via WhatsApp.</p>
+
+      <!-- Volunteer Mockup -->
+      <div class="mockup-wrapper">
+        <div class="mockup-label">Módulo de Escala — Culto Dominical Dublin</div>
+        <div style="position:relative;z-index:1">
+          <div class="vol-ui">
+            <div class="vol-header">
+              <div class="vol-month">📅 Setembro 2025 — Dublin</div>
+              <div style="display:flex;gap:8px">
+                <div class="ui-btn">Publicar Escala</div>
+                <div class="ui-btn primary">+ Novo Voluntário</div>
+              </div>
+            </div>
+            <div style="background:#1A2035;padding:8px 16px;border-bottom:1px solid var(--ui-border);display:flex;gap:16px">
+              <div style="font-size:10px;font-family:'DM Sans',sans-serif;color:var(--ui-muted)">Dom 07/09 — 10:00h</div>
+              <div style="font-size:10px;font-family:'DM Sans',sans-serif;color:var(--ui-muted)">Dom 14/09 — 10:00h</div>
+              <div style="font-size:10px;font-family:'DM Sans',sans-serif;color:var(--ui-accent);font-weight:700;border-bottom:2px solid var(--ui-accent);padding-bottom:4px">Dom 21/09 — 10:00h ← atual</div>
+              <div style="font-size:10px;font-family:'DM Sans',sans-serif;color:var(--ui-muted)">Dom 28/09 — 10:00h</div>
+            </div>
+            <div class="vol-list">
+              <div class="vol-item">
+                <div class="vol-avatar" style="background:#2E86C1">MS</div>
+                <div><div class="vol-name">Maria Silva</div><div class="vol-role">Operadora de Projeção</div></div>
+                <div class="vol-badge vol-confirmed">✓ Confirmada</div>
+              </div>
+              <div class="vol-item">
+                <div class="vol-avatar" style="background:#1E8449">JP</div>
+                <div><div class="vol-name">João Pereira</div><div class="vol-role">Transmissão YouTube</div></div>
+                <div class="vol-badge vol-confirmed">✓ Confirmado</div>
+              </div>
+              <div class="vol-item">
+                <div class="vol-avatar" style="background:#8E44AD">AC</div>
+                <div><div class="vol-name">Ana Costa</div><div class="vol-role">Designer / Social Media</div></div>
+                <div class="vol-badge vol-pending">⏳ Pendente</div>
+              </div>
+              <div class="vol-item">
+                <div class="vol-avatar" style="background:#C9861A">RO</div>
+                <div><div class="vol-name">Rafael Oliveira</div><div class="vol-role">Técnico de Som</div></div>
+                <div class="vol-badge vol-confirmed">✓ Confirmado</div>
+              </div>
+            </div>
+            <div style="background:#181E2E;border-top:1px solid var(--ui-border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between">
+              <div style="font-size:11px;font-family:'DM Sans',sans-serif;color:var(--ui-muted)">3 confirmados · 1 pendente · Lembrete enviado há 2h</div>
+              <div class="ui-btn" style="font-size:10px">📲 Enviar Lembrete WhatsApp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Funções Sugeridas para o Departamento</h3>
+      <ul class="bullets">
+        <li><strong>Operador de Projeção</strong> — Controla o Holyrics durante o culto</li>
+        <li><strong>Operador de Transmissão</strong> — Gerencia YouTube e Facebook Live</li>
+        <li><strong>Designer</strong> — Cria artes e prepara mídias antes do culto</li>
+        <li><strong>Responsável de Escalas</strong> — Organiza, comunica e confirma a equipe</li>
+        <li><strong>Técnico de Som</strong> — Integração com sistema de áudio</li>
+        <li><strong>Social Media</strong> — Publica conteúdo durante e após o culto</li>
+      </ul>
+
+      <h3 class="section-title">Notificações Automáticas</h3>
+      <table class="data-table">
+        <thead><tr><th>Tipo de Notificação</th><th>Quando é Enviada</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Escala publicada</strong></td><td>Imediatamente ao publicar a escala do mês</td></tr>
+          <tr><td><strong>Lembrete do culto</strong></td><td>3 dias antes e 1 dia antes do culto</td></tr>
+          <tr><td><strong>Solicitação de confirmação</strong></td><td>48h antes — voluntário responde SIM ou NÃO</td></tr>
+          <tr><td><strong>Aviso de substituição</strong></td><td>Automaticamente se voluntário cancelar</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 8 ══ -->
+    <article class="chapter" id="ch8">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 08</span>
+        <h2 class="chapter-title">Preparação do Culto</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">Checklist — 48 Horas Antes</h3>
+      <ul class="checklist" id="checklist1">
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Receber lista de músicas do líder de adoração</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Verificar se todas as músicas têm tradução correta cadastrada</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Cadastrar eventuais músicas novas com suas traduções</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Receber os textos bíblicos da mensagem com o pregador</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Criar a fila do culto no Holyrics com todos os elementos em ordem</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Importar imagens e vídeos novos (anúncios, banners de eventos)</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Preparar playlists de wallpaper para pré-culto e encerramento</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Verificar se os voluntários escalados confirmaram presença</li>
+      </ul>
+
+      <h3 class="section-title">Checklist — 1 Hora Antes do Culto</h3>
+      <ul class="checklist" id="checklist2">
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Ligar o computador de projeção e abrir o Holyrics</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Verificar conexão do projetor/tela e ajustar resolução se necessário</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Ativar o wallpaper de pré-culto</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Revisar a fila do culto: sequência correta e idiomas selecionados</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Testar preview de cada item da fila, especialmente vídeos</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Verificar conexão de internet para transmissão ao vivo</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Confirmar que o operador de transmissão está presente</li>
+        <li><div class="chk-box" onclick="toggleCheck(this)"></div>Fazer oração com a equipe de mídia antes do culto</li>
+      </ul>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-label">Erro técnico durante o culto</div>
+          <div class="callout-text">Em caso de erro: pressione <kbd>ESC</kbd> para tela preta e corrija com calma. A congregação prefere uma pausa breve a conteúdo incorreto. Nunca entre em pânico — respire e corrija.</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 9 ══ -->
+    <article class="chapter" id="ch9">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 09</span>
+        <h2 class="chapter-title">Controles Avançados</h2>
+      </div>
+      <div class="chapter-line"></div>
+
+      <h3 class="section-title">Controle Remoto via Aplicativo</h3>
+      <p class="body-text">O Holyrics possui um aplicativo móvel que permite ao <strong>líder de louvor ou ao pastor</strong> controlar a projeção pelo celular — avançando slides sem ir até o computador.</p>
+      <p class="body-text">Configure em: <strong>Configurações → Controle Remoto → Ativar</strong>. Gere o QR Code para que os autorizados conectem seus celulares. Recomendamos liberar acesso apenas para o líder de louvor e o pastor.</p>
+
+      <h3 class="section-title">Integração NDI com OBS para Transmissão</h3>
+      <ul class="bullets">
+        <li>Use a saída <strong>NDI do Holyrics</strong> para enviar o sinal diretamente ao OBS Studio</li>
+        <li>No OBS: <strong>Fonte → NDI Source → selecione "Holyrics Output"</strong></li>
+        <li>O que aparece na projeção aparece automaticamente na transmissão</li>
+        <li>Para texto exclusivo da transmissão (logo, link do culto), use camada independente no OBS</li>
+        <li>Teste a transmissão <strong>20 minutos antes</strong> em modo privado/não listado</li>
+      </ul>
+
+      <h3 class="section-title">Sincronização entre Congregações</h3>
+      <ul class="bullets">
+        <li>Ative em: <strong>Configurações → Sincronização → Google Drive ou OneDrive</strong></li>
+        <li>Músicas cadastradas em Dublin ficam disponíveis automaticamente em Cork e Galway</li>
+        <li>Configurações visuais e estilos também sincronizam</li>
+        <li>Faça backup manual antes de grandes eventos: <strong>Arquivo → Exportar Backup Completo</strong></li>
+      </ul>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 10 ══ -->
+    <article class="chapter" id="ch10">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 10</span>
+        <h2 class="chapter-title">Atalhos de Teclado</h2>
+      </div>
+      <div class="chapter-line"></div>
+      <p class="body-text">Imprima esta página e fixe no computador de projeção. Conhecer os atalhos é essencial para uma operação fluida e sem pausas.</p>
+
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><kbd>Espaço</kbd><span class="shortcut-desc">Avançar slide / estrofe</span></div>
+        <div class="shortcut-item"><kbd>Backspace</kbd><span class="shortcut-desc">Voltar slide / estrofe</span></div>
+        <div class="shortcut-item"><kbd>Enter</kbd><span class="shortcut-desc">Enviar item para a tela</span></div>
+        <div class="shortcut-item"><kbd>ESC</kbd><span class="shortcut-desc">Tela preta / limpar tela</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + N</kbd><span class="shortcut-desc">Nova música</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + B</kbd><span class="shortcut-desc">Busca bíblica rápida</span></div>
+        <div class="shortcut-item"><kbd>F4</kbd><span class="shortcut-desc">Alternar bilíngue / mono</span></div>
+        <div class="shortcut-item"><kbd>F5</kbd><span class="shortcut-desc">Tela de apresentação</span></div>
+        <div class="shortcut-item"><kbd>F6</kbd><span class="shortcut-desc">Módulo Bíblia</span></div>
+        <div class="shortcut-item"><kbd>F7</kbd><span class="shortcut-desc">Módulo Músicas</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + S</kbd><span class="shortcut-desc">Salvar culto atual</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + Z</kbd><span class="shortcut-desc">Desfazer última ação</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + →</kbd><span class="shortcut-desc">Próximo item da fila</span></div>
+        <div class="shortcut-item"><kbd>Ctrl + ←</kbd><span class="shortcut-desc">Item anterior da fila</span></div>
+        <div class="shortcut-item"><kbd>W</kbd><span class="shortcut-desc">Ativar wallpaper automático</span></div>
+        <div class="shortcut-item"><kbd>L</kbd><span class="shortcut-desc">Modo logos e anúncios</span></div>
+      </div>
+    </article>
+
+    <div class="section-divider"></div>
+
+    <!-- ══ CHAPTER 11 ══ -->
+    <article class="chapter" id="ch11">
+      <div class="chapter-header">
+        <span class="chapter-num">Cap. 11</span>
+        <h2 class="chapter-title">Fluxo de Trabalho Semanal</h2>
+      </div>
+      <div class="chapter-line"></div>
+      <p class="body-text">Siga este cronograma toda semana para garantir uma operação tranquila e sem surpresas no domingo.</p>
+
+      <div class="workflow-table">
+        <div class="workflow-header">
+          <div class="workflow-row" style="border:none">
+            <div class="workflow-cell workflow-day" style="color:white;font-size:12px;letter-spacing:.04em">QUANDO</div>
+            <div class="workflow-cell" style="color:white;font-size:12px;letter-spacing:.04em">ATIVIDADE</div>
+            <div class="workflow-cell workflow-resp" style="color:white;font-size:12px;letter-spacing:.04em;border-right:none">RESPONSÁVEL</div>
+          </div>
+        </div>
+        <div class="workflow-body">
+          <div class="workflow-row">
+            <div class="workflow-cell workflow-day">Seg/Ter</div>
+            <div class="workflow-cell">Receber lista de músicas e referências bíblicas do pregador e do líder de louvor</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Resp. de Escalas</div>
+          </div>
+          <div class="workflow-row">
+            <div class="workflow-cell workflow-day">Qua/Qui</div>
+            <div class="workflow-cell">Cadastrar músicas novas com tradução; criar artes dos anúncios nos 3 idiomas</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Designer + Operador</div>
+          </div>
+          <div class="workflow-row">
+            <div class="workflow-cell workflow-day">Sexta</div>
+            <div class="workflow-cell">Montar fila do culto no Holyrics; revisar traduções; preparar playlists de wallpaper</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Operador Principal</div>
+          </div>
+          <div class="workflow-row">
+            <div class="workflow-cell workflow-day">Sábado</div>
+            <div class="workflow-cell">Revisão final da fila; confirmar presença dos voluntários; testar equipamentos</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Toda a equipe</div>
+          </div>
+          <div class="workflow-row" style="background:rgba(27,79,138,.04)">
+            <div class="workflow-cell workflow-day" style="color:var(--blue)">Dom −1h</div>
+            <div class="workflow-cell">Ligar equipamentos; ativar wallpaper pré-culto; checklist final de projeção e transmissão</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Operador do Dia</div>
+          </div>
+          <div class="workflow-row" style="background:rgba(27,79,138,.06)">
+            <div class="workflow-cell workflow-day" style="color:var(--blue)">Durante</div>
+            <div class="workflow-cell">Operar projeção e transmissão; postar stories nas redes sociais em tempo real</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Operador + Social</div>
+          </div>
+          <div class="workflow-row">
+            <div class="workflow-cell workflow-day">Pós-culto</div>
+            <div class="workflow-cell">Salvar gravação; exportar clipes; documentar ocorrências técnicas; arquivar fila</div>
+            <div class="workflow-cell workflow-resp" style="border-right:none">Transmissão + Social</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-callout" style="margin-top:48px">
+        <div class="verse-text">"Tudo seja feito com decência e ordem."</div>
+        <div class="verse-ref">— 1 Coríntios 14:40</div>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<!-- ═══ UNIFIED FOOTER ═══ -->
+<div class="aog-footer">
+  <img src="Novo_Logo-01.png" alt="Assembly of God Ireland Ministry">
+  <div class="aog-footer-name">Assembly of God — Ireland Ministry</div>
+  <div class="aog-footer-sub">Departamento de Mídia · Dublin, Irlanda</div>
+  <div class="aog-footer-links">
+    <a href="index.html">🏠 Início</a>
+    <a href="Manual_OBS.html">📡 OBS Studio</a>
+    <a href="manual_holyrics.html">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html">📸 Social Media</a>
+    <a href="manual_identidade_visual.html">🎨 Identidade Visual</a>
+  </div>
+  <div class="aog-footer-copy">EN · PT · ES &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Assembly of God Ireland Ministry</div>
+</div>
+  <div style="font-size:13px;color:#7A8BA0;margin-bottom:4px;">Departamento de Mídia · Dublin, Irlanda</div>
+  <div class="aog-footer-links">
+    <a href="index.html">🏠 Início</a>
+    <a href="Manual_OBS.html">📡 OBS Studio</a>
+    <a href="manual_holyrics.html">🎵 Holyrics</a>
+    <a href="manual_Social_Media.html">📸 Social Media</a>
+    <a href="manual_identidade_visual.html">🎨 Identidade Visual</a>
+  </div>
+  <div class="aog-footer-copy">EN · PT · ES &nbsp;·&nbsp; Versão 1.0 &nbsp;·&nbsp; Assembly of God Ireland Ministry</div>
+</div>
+
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    const nav = document.getElementById('stickyNav');
+    nav.classList.toggle('visible', window.scrollY > 600);
+  });
+
+  // Smooth scroll to chapter
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // TOC active state
+  const chapters = document.querySelectorAll('.chapter');
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-link[onclick="scrollTo('${id}')"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  chapters.forEach(c => observer.observe(c));
+
+  // Checklist interaction
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+  }
+</script>
+</body>
+</html>

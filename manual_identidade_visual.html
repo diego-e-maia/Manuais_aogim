@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Identidade Visual — Assembly of God Ireland Ministry</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A3A6B;
+  --navy-dark: #0f2347;
+  --navy-light: #2a5298;
+  --gold: #B8942A;
+  --gold-light: #d4aa3a;
+  --gold-pale: #FDF6E3;
+  --gold-mid: #f5e6b0;
+  --blue-mid: #4A7FB5;
+  --blue-light: #D5E8F0;
+  --blue-pale: #eef6fb;
+  --white: #FFFFFF;
+  --gray-100: #F8F9FA;
+  --gray-200: #F0F2F5;
+  --gray-300: #E1E5EA;
+  --gray-500: #8A9BB0;
+  --gray-700: #4A5568;
+  --gray-900: #1A2332;
+  --red: #C62828;
+  --green: #2E7D32;
+  --shadow-sm: 0 2px 8px rgba(26,58,107,0.08);
+  --shadow-md: 0 8px 32px rgba(26,58,107,0.12);
+  --shadow-lg: 0 20px 60px rgba(26,58,107,0.18);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-900);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-200); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── NAV ── */
+.sidenav {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 260px;
+  background: var(--navy-dark);
+  padding: 0;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+}
+.sidenav-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(184,148,42,0.3);
+}
+.sidenav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.sidenav-sub {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  font-style: italic;
+}
+.sidenav-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 20px 24px 8px;
+  opacity: 0.8;
+}
+.sidenav a {
+  display: block;
+  padding: 10px 24px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.sidenav a:hover { color: var(--white); border-left-color: var(--gold); background: rgba(184,148,42,0.08); }
+.sidenav a.active { color: var(--white); border-left-color: var(--gold); background: rgba(184,148,42,0.12); font-weight: 600; }
+.sidenav a.sub { padding-left: 36px; font-size: 12px; color: rgba(255,255,255,0.5); }
+.sidenav a.sub:hover { color: rgba(255,255,255,0.85); }
+
+/* ── MAIN ── */
+.main {
+  margin-left: 260px;
+  min-height: 100vh;
+}
+
+/* ── CONTENT WRAPPER (centers on large screens) ── */
+.content-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero .content-wrap {
+  padding: 80px 60px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B8942A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(184,148,42,0.2);
+  border: 1px solid rgba(184,148,42,0.4);
+  color: var(--gold-light);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 56px);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  position: relative;
+}
+.hero h1 span { color: var(--gold); }
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 32px;
+  position: relative;
+}
+.hero-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold-light);
+  padding: 16px 24px;
+  border-left: 3px solid var(--gold);
+  background: rgba(184,148,42,0.08);
+  border-radius: 0 8px 8px 0;
+  max-width: 600px;
+  position: relative;
+}
+.hero-meta {
+  display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap;
+  position: relative;
+}
+.hero-badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+}
+.hero-badge strong { color: var(--white); display: block; font-family: 'Montserrat', sans-serif; font-size: 14px; }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 0;
+  border-bottom: 1px solid var(--gray-300);
+}
+.section:nth-child(even) { background: var(--white); }
+.section .content-wrap {
+  padding: 64px 60px;
+}
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 40px;
+}
+.section-num {
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--navy);
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 12px;
+  display: inline-block;
+}
+.subsection { margin-bottom: 52px; }
+.subsection h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--gold);
+}
+p { margin-bottom: 12px; color: var(--gray-700); }
+
+/* ── BOXES ── */
+.info-box {
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 20px 0;
+}
+.info-box.blue { background: var(--blue-light); border-left: 4px solid var(--navy); }
+.info-box.gold { background: var(--gold-pale); border-left: 4px solid var(--gold); }
+.info-box.warning { background: #FFF3CD; border-left: 4px solid #F59E0B; }
+.info-box.danger { background: #FFEBEE; border-left: 4px solid var(--red); }
+.info-box.success { background: #E8F5E9; border-left: 4px solid var(--green); }
+.info-box h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.info-box.blue h4 { color: var(--navy); }
+.info-box.gold h4 { color: #7a5c00; }
+.info-box.warning h4 { color: #7a4800; }
+.info-box.danger h4 { color: var(--red); }
+.info-box.success h4 { color: var(--green); }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 24px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--gray-300);
+}
+.card-body { padding: 20px; }
+.card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+thead th { background: var(--navy); color: var(--white); padding: 14px 16px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; text-align: left; }
+tbody td { padding: 12px 16px; font-size: 14px; color: var(--gray-700); border-bottom: 1px solid var(--gray-200); }
+tbody tr:nth-child(even) { background: var(--gray-100); }
+tbody tr:hover { background: var(--blue-pale); }
+
+/* ── LISTS ── */
+ul.styled, ol.styled { padding-left: 0; list-style: none; }
+ul.styled li, ol.styled li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+  color: var(--gray-700);
+  font-size: 15px;
+  border-bottom: 1px solid var(--gray-200);
+}
+ul.styled li::before {
+  content: '•';
+  color: var(--gold);
+  font-weight: 700;
+  position: absolute;
+  left: 8px;
+}
+ol.styled { counter-reset: item; }
+ol.styled li { counter-increment: item; }
+ol.styled li::before {
+  content: counter(item) '.';
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  position: absolute;
+  left: 0;
+}
+
+/* ── VISUAL EXAMPLES ── */
+.example-container {
+  margin: 28px 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-300);
+}
+.example-label {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--gray-200);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-700);
+  letter-spacing: 0.5px;
+}
+.example-label .badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge.correct { background: #E8F5E9; color: var(--green); }
+.badge.wrong { background: #FFEBEE; color: var(--red); }
+.badge.tip { background: var(--blue-light); color: var(--navy); }
+.example-canvas {
+  padding: 32px;
+  background: #2a2a2a;
+  min-height: 200px;
+  display: flex; align-items: center; justify-content: center;
+}
+.example-canvas.light { background: #f0f0f0; }
+.example-canvas.white { background: #ffffff; }
+
+/* ── LOGO DEMO ── */
+.logo-demo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.logo-globe {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, #4A7FB5 0%, #1A3A6B 40%, #2a8a9e 100%);
+  border-radius: 50%;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  box-shadow: 0 0 0 3px var(--gold), 0 4px 20px rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.logo-globe::before {
+  content: '🕊️';
+  font-size: 36px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+.logo-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+}
+.logo-name.white { color: #ffffff; }
+.logo-tagline {
+  font-family: 'Lato', sans-serif;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.logo-protect-zone {
+  border: 2px dashed rgba(184,148,42,0.6);
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(184,148,42,0.05);
+}
+.logo-protect-label {
+  font-size: 10px;
+  color: var(--gold);
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+/* ── COLOR SWATCHES ── */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.swatch {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-300);
+}
+.swatch-color {
+  height: 80px;
+}
+.swatch-info {
+  background: white;
+  padding: 12px;
+}
+.swatch-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.swatch-hex {
+  font-family: 'Lato', sans-serif;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+.swatch-rgb {
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+/* ── TYPOGRAPHY DEMO ── */
+.typo-demo {
+  background: var(--navy);
+  padding: 40px;
+  border-radius: var(--radius);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.typo-demo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(184,148,42,0.1));
+}
+.typo-level1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+.typo-level2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--gold-light);
+  margin: 8px 0;
+  position: relative;
+}
+.typo-level3 {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+}
+.typo-level4 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 16px;
+  position: relative;
+}
+.typo-divider {
+  width: 60px; height: 2px;
+  background: var(--gold);
+  margin: 12px auto;
+  opacity: 0.5;
+}
+.typo-label {
+  position: absolute;
+  right: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── ANTES/DEPOIS DEMO ── */
+.before-after {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.demo-poster {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.demo-poster.correct-poster {
+  background: linear-gradient(160deg, #0f2347 0%, #1A3A6B 60%, #2a5298 100%);
+}
+.demo-poster.wrong-poster {
+  background: linear-gradient(160deg, #1a1a2e 0%, #16213e 100%);
+}
+.demo-poster-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: white;
+  line-height: 1.1;
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-verse {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold-light);
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-info {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-preacher {
+  font-family: 'Lato', sans-serif;
+  color: rgba(255,255,255,0.45);
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-logo-area {
+  width: 36px; height: 36px;
+  background: rgba(184,148,42,0.3);
+  border-radius: 50%;
+  border: 2px solid rgba(184,148,42,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-big-face {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5a5a7a, #3a3a5a);
+  border: 3px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-big-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+.demo-poster-small-theme {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  position: relative;
+  z-index: 2;
+}
+.poster-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+.poster-badge.ok { background: rgba(46,125,50,0.85); color: white; }
+.poster-badge.no { background: rgba(198,40,40,0.85); color: white; }
+
+/* ── CONTRAST DEMO ── */
+.contrast-row {
+  display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0;
+}
+.contrast-chip {
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 140px;
+  position: relative;
+}
+.contrast-chip .contrast-rating {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+.contrast-ok::after {
+  content: '✓';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 12px;
+  color: #4CAF50;
+}
+.contrast-bad::after {
+  content: '✗';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 12px;
+  color: #f44336;
+}
+
+/* ── SPACE DEMO ── */
+.space-demo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.space-demo {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.space-poster {
+  aspect-ratio: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(160deg, #0f2347, #1A3A6B);
+}
+
+/* ── LANG TABLE ── */
+.lang-flag { font-size: 18px; }
+
+/* ── FORMAT SIZES ── */
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.format-item {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.format-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.format-preview {
+  background: var(--navy);
+  margin: 0 auto 12px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.format-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.format-size {
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+/* ── CHECKLIST ── */
+.checklist {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-300);
+  margin: 20px 0;
+}
+.checklist-header {
+  background: var(--navy);
+  color: white;
+  padding: 14px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.checklist-item:hover { background: var(--blue-pale); }
+.checklist-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--gray-300);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.checklist-item:hover .check-box { border-color: var(--gold); }
+.checklist-item.checked .check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+  font-size: 13px;
+}
+.check-text { font-size: 14px; color: var(--gray-700); line-height: 1.5; }
+.checklist-item.checked .check-text { text-decoration: line-through; color: var(--gray-500); }
+
+/* ── PROJEÇÃO DEMO ── */
+.projection-demo {
+  background: #111;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.projection-inner {
+  background: linear-gradient(160deg, #0f2347 0%, #1A3A6B 100%);
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+.proj-lyric {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 3vw, 32px);
+  color: white;
+  line-height: 1.5;
+}
+.proj-ref {
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(10px, 1.5vw, 14px);
+  color: var(--gold-light);
+  margin-top: 16px;
+  letter-spacing: 2px;
+}
+
+/* ── STEP FLOW ── */
+.step-flow {
+  display: flex; flex-direction: column; gap: 0;
+  margin: 24px 0;
+  position: relative;
+}
+.step-flow::before {
+  content: '';
+  position: absolute;
+  left: 20px; top: 40px; bottom: 40px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--blue-mid));
+}
+.step-item {
+  display: flex; gap: 20px;
+  padding: 16px 0;
+  position: relative;
+}
+.step-num {
+  width: 40px; height: 40px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  flex-shrink: 0;
+  z-index: 1;
+  box-shadow: 0 0 0 4px var(--gray-100);
+}
+.step-content {
+  flex: 1;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  border: 1px solid var(--gray-300);
+  box-shadow: var(--shadow-sm);
+}
+.step-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.step-desc { font-size: 14px; color: var(--gray-700); }
+
+/* ── BIBLE VERSE ── */
+.verse-box {
+  background: linear-gradient(135deg, var(--gold-pale), #fff);
+  border: 1px solid var(--gold-mid);
+  border-left: 5px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 24px 28px;
+  margin: 24px 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--navy);
+  line-height: 1.7;
+}
+.verse-ref {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-top: 12px;
+  display: block;
+}
+
+/* ── SCROLLSPY ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy-dark);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 40px 60px;
+  font-size: 13px;
+}
+.footer strong { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidenav { display: none; }
+  .main { margin-left: 0; }
+  .hero .content-wrap, .section .content-wrap { padding: 40px 24px; }
+  .grid-2, .grid-3, .grid-4, .before-after, .space-demo-row { grid-template-columns: 1fr; }
+  .format-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1600px) {
+  .sidenav {
+    left: calc(50% - 550px - 260px);
+  }
+  .main {
+    margin-left: calc(50% - 550px);
+    margin-right: calc(50% - 550px - 260px);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDENAV -->
+<nav class="sidenav">
+  <div class="sidenav-header">
+    <div class="sidenav-logo">Assembly of God<br>Ireland Ministry</div>
+    <div class="sidenav-sub">Manual de Identidade Visual</div>
+  </div>
+  <div class="sidenav-title">Navegação</div>
+  <a href="#intro">Introdução</a>
+  <a href="#logo">01 — Identidade Visual</a>
+  <a href="#logo" class="sub">Logotipo</a>
+  <a href="#cores" class="sub">Cores</a>
+  <a href="#tipografia" class="sub">Tipografia</a>
+  <a href="#principios">02 — Princípios de Design</a>
+  <a href="#canva">03 — Guia Canva</a>
+  <a href="#plataformas">04 — Por Plataforma</a>
+  <a href="#checklist">05 — Checklist</a>
+  <a href="#multilingue">06 — Multilíngue</a>
+  <a href="#recursos">07 — Recursos</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="content-wrap">
+  <div class="hero-tag">Departamento de Mídia • Dublin, Irlanda</div>
+  <h1>Manual de <span>Identidade</span><br>Visual</h1>
+  <div class="hero-subtitle">Treinamento para Voluntários do Departamento de Mídia</div>
+  <div class="hero-quote">"Uma Igreja, Uma Família, Lugar de Transformação"</div>
+  <div class="hero-meta">
+    <div class="hero-badge"><strong>3 Idiomas</strong>EN · PT · ES</div>
+    <div class="hero-badge"><strong>7 Seções</strong>Guia Completo</div>
+    <div class="hero-badge"><strong>Versão 1.0</strong>2025</div>
+    <div class="hero-badge"><strong>Todas as Congregações</strong>Irlanda</div>
+  </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section" id="intro">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">✦</div>
+    <h2>Bem-vindo ao Time de Mídia</h2>
+  </div>
+  <div class="info-box gold">
+    <h4>Palavra do Líder de Mídia</h4>
+    <p style="font-style:italic;font-family:'Playfair Display',serif;font-size:15px;margin:0;">Cada arte que criamos, cada transmissão que realizamos, cada letra que projetamos — tudo isso é ministério. Você não está apenas usando ferramentas de design: você está preparando o terreno para que pessoas encontrem a Deus.</p>
+  </div>
+  <div class="verse-box">
+    "Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens."
+    <span class="verse-ref">Colossenses 3:23</span>
+  </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section class="section" id="logo">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2>Identidade Visual</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>1.1 O Logotipo</h3>
+    <p>O logotipo é o elemento mais importante da nossa identidade. Deve ser aplicado de forma consistente em todos os materiais.</p>
+
+    <!-- Logo showcase -->
+    <div class="example-container reveal">
+      <div class="example-label">
+        LOGOTIPO OFICIAL — VERSÕES APROVADAS
+        <span class="badge tip">Referência</span>
+      </div>
+      <div class="example-canvas" style="background:#1a1a2e; gap:60px; flex-wrap:wrap;">
+        <!-- Versão clara -->
+        <div style="text-align:center;">
+          <div style="background:white; padding:28px 32px; border-radius:12px; display:inline-block;">
+            <div class="logo-demo">
+              <div class="logo-globe"></div>
+              <div class="logo-name" style="font-size:22px;">Assembly of God</div>
+              <div class="logo-tagline">— Ireland Ministry —</div>
+            </div>
+          </div>
+          <div style="color:rgba(255,255,255,0.5); font-size:11px; margin-top:8px; font-family:Montserrat,sans-serif; letter-spacing:1px;">VERSÃO PADRÃO (fundo claro)</div>
+        </div>
+        <!-- Versão escura -->
+        <div style="text-align:center;">
+          <div style="background:#0f2347; padding:28px 32px; border-radius:12px; border:1px solid rgba(184,148,42,0.3); display:inline-block;">
+            <div class="logo-demo">
+              <div class="logo-globe"></div>
+              <div class="logo-name white" style="font-size:22px;">Assembly of God</div>
+              <div class="logo-tagline">— Ireland Ministry —</div>
+            </div>
+          </div>
+          <div style="color:rgba(255,255,255,0.5); font-size:11px; margin-top:8px; font-family:Montserrat,sans-serif; letter-spacing:1px;">VERSÃO NEGATIVA (fundo escuro)</div>
+        </div>
+        <!-- Área de proteção -->
+        <div style="text-align:center;">
+          <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px; display:inline-block;">
+            <div class="logo-protect-zone">
+              <div class="logo-demo">
+                <div class="logo-globe" style="width:50px;height:50px;font-size:22px;"></div>
+                <div class="logo-name white" style="font-size:14px;">Assembly of God</div>
+                <div class="logo-tagline" style="font-size:9px;">— Ireland Ministry —</div>
+              </div>
+            </div>
+            <div class="logo-protect-label">ÁREA DE PROTEÇÃO</div>
+          </div>
+          <div style="color:rgba(255,255,255,0.5); font-size:11px; margin-top:8px; font-family:Montserrat,sans-serif; letter-spacing:1px;">ZONA DE EXCLUSÃO (obrigatória)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo rules -->
+    <div class="example-container reveal">
+      <div class="example-label">
+        REGRAS DE USO DO LOGOTIPO
+        <span class="badge wrong">O que NUNCA fazer</span>
+      </div>
+      <div class="example-canvas light" style="gap:20px; flex-wrap:wrap; padding:24px;">
+        <!-- Esticado -->
+        <div style="text-align:center;">
+          <div style="background:#f8f8f8; border:2px solid #ffcdd2; border-radius:8px; padding:16px; position:relative;">
+            <div style="transform:scaleX(1.6); transform-origin:center; filter:grayscale(0.3);">
+              <div class="logo-demo">
+                <div class="logo-globe" style="width:40px;height:40px;font-size:18px;"></div>
+                <div class="logo-name" style="font-size:14px;">Assembly of God</div>
+              </div>
+            </div>
+            <div style="position:absolute;top:-10px;right:-10px;background:#f44336;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;">✗</div>
+          </div>
+          <div style="font-size:11px;color:#f44336;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;">DISTORÇÃO</div>
+        </div>
+        <!-- Cor alterada -->
+        <div style="text-align:center;">
+          <div style="background:#f8f8f8; border:2px solid #ffcdd2; border-radius:8px; padding:16px; position:relative;">
+            <div class="logo-demo">
+              <div class="logo-globe" style="width:40px;height:40px;font-size:18px;background:linear-gradient(135deg,#e91e63,#9c27b0);box-shadow:0 0 0 3px #e91e63;"></div>
+              <div class="logo-name" style="font-size:14px;color:#e91e63;">Assembly of God</div>
+              <div class="logo-tagline" style="color:#9c27b0;">— Ireland Ministry —</div>
+            </div>
+            <div style="position:absolute;top:-10px;right:-10px;background:#f44336;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;">✗</div>
+          </div>
+          <div style="font-size:11px;color:#f44336;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;">COR ALTERADA</div>
+        </div>
+        <!-- Texto sobre logo -->
+        <div style="text-align:center;">
+          <div style="background:#f8f8f8; border:2px solid #ffcdd2; border-radius:8px; padding:16px; position:relative; overflow:hidden;">
+            <div class="logo-demo">
+              <div class="logo-globe" style="width:40px;height:40px;font-size:18px;"></div>
+              <div class="logo-name" style="font-size:14px;">Assembly of God</div>
+            </div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;color:rgba(0,0,0,0.7);">EVENTO!</div>
+            <div style="position:absolute;top:-10px;right:-10px;background:#f44336;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;">✗</div>
+          </div>
+          <div style="font-size:11px;color:#f44336;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;">TEXTO SOBRE LOGO</div>
+        </div>
+        <!-- Fundo comprometido -->
+        <div style="text-align:center;">
+          <div style="border:2px solid #ffcdd2; border-radius:8px; padding:16px; position:relative; background:linear-gradient(45deg,#ff9800,#f44336,#e91e63,#9c27b0);">
+            <div class="logo-demo">
+              <div class="logo-globe" style="width:40px;height:40px;font-size:18px;"></div>
+              <div class="logo-name" style="font-size:14px;color:white;text-shadow:none;">Assembly of God</div>
+            </div>
+            <div style="position:absolute;top:-10px;right:-10px;background:#f44336;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;">✗</div>
+          </div>
+          <div style="font-size:11px;color:#f44336;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;">FUNDO INADEQUADO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORES -->
+  <div class="subsection" id="cores">
+    <h3>1.2 Paleta de Cores</h3>
+    <p>Extraídas do logotipo. Use consistentemente em todos os materiais.</p>
+
+    <div class="example-container reveal">
+      <div class="example-label">PALETA PRIMÁRIA — Cores Principais</div>
+      <div class="example-canvas white" style="padding:28px;">
+        <div class="swatch-grid" style="width:100%;">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#1A3A6B;"></div>
+            <div class="swatch-info"><div class="swatch-name">Azul Marinho</div><div class="swatch-hex">#1A3A6B</div><div class="swatch-rgb">RGB 26, 58, 107</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#B8942A;"></div>
+            <div class="swatch-info"><div class="swatch-name">Dourado</div><div class="swatch-hex">#B8942A</div><div class="swatch-rgb">RGB 184, 148, 42</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#FFFFFF; border-bottom:1px solid #eee;"></div>
+            <div class="swatch-info"><div class="swatch-name">Branco</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-rgb">RGB 255, 255, 255</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#4A7FB5;"></div>
+            <div class="swatch-info"><div class="swatch-name">Azul Médio</div><div class="swatch-hex">#4A7FB5</div><div class="swatch-rgb">RGB 74, 127, 181</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#D5E8F0;"></div>
+            <div class="swatch-info"><div class="swatch-name">Azul Claro</div><div class="swatch-hex">#D5E8F0</div><div class="swatch-rgb">RGB 213, 232, 240</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#FDF6E3;"></div>
+            <div class="swatch-info"><div class="swatch-name">Dourado Claro</div><div class="swatch-hex">#FDF6E3</div><div class="swatch-rgb">RGB 253, 246, 227</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Combinações de cores -->
+    <div class="example-container reveal">
+      <div class="example-label">COMBINAÇÕES APROVADAS — Regra das 3 Cores</div>
+      <div class="example-canvas" style="gap:16px; flex-wrap:wrap; align-items:stretch;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="background:#1A3A6B; border-radius:10px; padding:20px 28px; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:160px;">
+            <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:white;">TÍTULO</div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#d4aa3a;">"Versículo de apoio"</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:1px;">DATA • LOCAL</div>
+          </div>
+          <div style="font-size:11px;color:var(--gold);font-family:Montserrat,sans-serif;font-weight:700;">Azul + Dourado + Branco ✓</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="background:white; border:1px solid #e0e0e0; border-radius:10px; padding:20px 28px; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:160px;">
+            <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#1A3A6B;">TÍTULO</div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#B8942A;">"Versículo de apoio"</div>
+            <div style="font-size:11px;color:#999;letter-spacing:1px;">DATA • LOCAL</div>
+          </div>
+          <div style="font-size:11px;color:var(--gold);font-family:Montserrat,sans-serif;font-weight:700;">Branco + Azul + Dourado ✓</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="background:linear-gradient(135deg,#0f2347,#1A3A6B); border-radius:10px; padding:20px 28px; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:160px; border:2px solid #f44336; position:relative;">
+            <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#ff5722;">TÍTULO</div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#4CAF50;">"Versículo"</div>
+            <div style="font-size:11px;color:#ff9800;letter-spacing:1px;">DATA • LOCAL</div>
+            <div style="position:absolute;top:-10px;right:-10px;background:#f44336;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:bold;">✗</div>
+          </div>
+          <div style="font-size:11px;color:#f44336;font-family:Montserrat,sans-serif;font-weight:700;">4+ cores = confusão ✗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOGRAFIA -->
+  <div class="subsection" id="tipografia">
+    <h3>1.3 Tipografia — Hierarquia Visual</h3>
+    <p>A tipografia é a voz da nossa mensagem. Use as fontes corretas e respeite a hierarquia.</p>
+
+    <div class="example-container reveal">
+      <div class="example-label">HIERARQUIA TIPOGRÁFICA — Exemplo Real de Arte</div>
+      <div class="example-canvas" style="flex-direction:column; padding:40px;">
+        <div class="typo-demo" style="max-width:500px; width:100%;">
+          <div style="position:relative; margin-bottom:4px;">
+            <span class="typo-label" style="top:-20px;">NÍVEL 1 — Montserrat Black</span>
+          </div>
+          <div class="typo-level1">TRANSFORMADOS<br>PELA GRAÇA</div>
+          <div class="typo-divider"></div>
+          <div style="position:relative; margin-bottom:4px;">
+            <span class="typo-label" style="top:-20px;">NÍVEL 2 — Playfair Display Italic</span>
+          </div>
+          <div class="typo-level2">"E não vos conformeis com este século, mas transformai-vos"</div>
+          <div style="color:var(--gold);font-size:11px;font-family:'Lato',sans-serif;letter-spacing:1px; margin-bottom:16px;">Romanos 12:2</div>
+          <div style="position:relative;">
+            <span class="typo-label">NÍVEL 3 — Lato Regular</span>
+          </div>
+          <div class="typo-level3">DOMINGO, 15 JUN • 10H30 • DUBLIN</div>
+          <div class="typo-level4">NÍVEL 4 — Pr. Nome do Pregador</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="card reveal">
+        <div style="background:var(--navy); padding:20px; text-align:center;">
+          <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;color:white;">Montserrat</div>
+          <div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--gold);margin-top:4px;">Bold · SemiBold · Regular</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Uso Principal</div>
+          <p style="font-size:13px;">Títulos, temas bíblicos, texto de impacto em redes sociais.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div style="background:var(--navy); padding:20px; text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:white;">Playfair</div>
+          <div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--gold);margin-top:4px;">Bold · Italic</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Versículos & Citações</div>
+          <p style="font-size:13px;">Textos bíblicos em destaque, frases inspiracionais, citações do sermão.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div style="background:var(--navy); padding:20px; text-align:center;">
+          <div style="font-family:Lato,sans-serif;font-size:24px;color:white;">Lato</div>
+          <div style="font-family:Montserrat,sans-serif;font-size:12px;color:var(--gold);margin-top:4px;">Bold · Regular · Light</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Textos de Suporte</div>
+          <p style="font-size:13px;">Datas, locais, informações secundárias, textos corridos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PRINCÍPIOS -->
+<section class="section" id="principios">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2>Princípios de Design</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>2.1 O Tema Bíblico é o Protagonista</h3>
+    <p>A mensagem bíblica sempre ocupa o espaço visual principal. Nomes de pregadores nunca devem competir com a Palavra.</p>
+
+    <div class="before-after reveal">
+      <div>
+        <div class="example-label" style="border-radius:var(--radius) var(--radius) 0 0; background:#E8F5E9;">
+          <span>CORRETO — Foco na mensagem</span>
+          <span class="badge correct">✓ Aprovado</span>
+        </div>
+        <div class="demo-poster correct-poster" style="border-radius:0 0 var(--radius) var(--radius);">
+          <div class="poster-badge ok">✓ Correto</div>
+          <div class="demo-poster-logo-area">🕊️</div>
+          <div style="height:16px;"></div>
+          <div class="demo-poster-title" style="font-size:30px; margin-bottom:6px;">TRANSFORMADOS<br>PELA GRAÇA</div>
+          <div class="demo-poster-verse" style="font-size:13px; margin-bottom:16px;">"E não vos conformeis com este século..." — Rm 12:2</div>
+          <div class="demo-poster-info" style="font-size:11px; letter-spacing:2px; margin-bottom:20px;">DOMINGO · 15 JUN · 10H30</div>
+          <div class="demo-poster-preacher" style="font-size:11px;">Pr. João Silva</div>
+        </div>
+      </div>
+      <div>
+        <div class="example-label" style="border-radius:var(--radius) var(--radius) 0 0; background:#FFEBEE;">
+          <span>INCORRETO — Foco no pregador</span>
+          <span class="badge wrong">✗ Evitar</span>
+        </div>
+        <div class="demo-poster wrong-poster" style="border-radius:0 0 var(--radius) var(--radius);">
+          <div class="poster-badge no">✗ Incorreto</div>
+          <div class="demo-poster-big-face">👤</div>
+          <div style="height:8px;"></div>
+          <div class="demo-poster-big-name">PR. JOÃO SILVA</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6); margin:8px 0; font-family:Montserrat,sans-serif;">Convidado Especial</div>
+          <div class="demo-poster-small-theme" style="margin-bottom:8px;">tema: transformação pela graça</div>
+          <div style="font-size:10px; color:rgba(255,255,255,0.3); letter-spacing:1px;">domingo · 15 jun · 10h30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.2 Espaço em Branco é Design</h3>
+    <p>O espaço vazio não é desperdício — é respiração visual que transmite paz e profissionalismo.</p>
+
+    <div class="space-demo-row reveal">
+      <div class="space-demo">
+        <div class="example-label" style="background:#E8F5E9;">
+          <span>Arte com Espaço Adequado</span>
+          <span class="badge correct">✓ Correto</span>
+        </div>
+        <div class="space-poster" style="aspect-ratio:1; min-height:200px; align-items:center; justify-content:center; text-align:center; gap:12px;">
+          <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;color:white;line-height:1.1;">RENOVA-ME</div>
+          <div style="width:40px;height:2px;background:var(--gold);margin:0 auto;"></div>
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--gold-light);">"Cria em mim, ó Deus, um coração puro"</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-top:8px;">DOMINGO · 10H30</div>
+        </div>
+      </div>
+      <div class="space-demo">
+        <div class="example-label" style="background:#FFEBEE;">
+          <span>Arte Poluída (evitar)</span>
+          <span class="badge wrong">✗ Evitar</span>
+        </div>
+        <div class="space-poster" style="aspect-ratio:1; min-height:200px; align-items:flex-start; justify-content:flex-start; gap:4px; padding:12px; flex-wrap:wrap; overflow:hidden;">
+          <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;color:white;width:100%;">RENOVA-ME</div>
+          <div style="font-size:10px;color:var(--gold-light);width:100%;">"Cria em mim, ó Deus, um coração puro" — Salmo 51:10</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.7);width:100%;">Domingo, 15 de Junho de 2025 às 10h30</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.7);width:100%;">Assembleia de Deus Ireland Ministry</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.7);width:100%;">Dublin City Centre, Irlanda</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);width:100%;">Pr. João Silva + Pr. Maria Santos</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);width:100%;">Louvor: Banda da Igreja</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);width:100%;">Tradução simultânea disponível</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.3);width:100%;">Entrada franca · Todos são bem-vindos</div>
+          <div style="font-size:8px;color:rgba(255,255,255,0.2);width:100%;">assembleia_ireland · @assembleydublin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>2.3 Contraste e Legibilidade</h3>
+    <p>O texto deve ser legível em qualquer tamanho e iluminação.</p>
+
+    <div class="example-container reveal">
+      <div class="example-label">CONTRASTE — Combinações corretas vs. incorretas</div>
+      <div class="example-canvas" style="flex-direction:column; gap:16px; padding:28px; background:#1a1a2e;">
+        <div style="color:rgba(255,255,255,0.6);font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:2px; margin-bottom:4px;">✓ COMBINAÇÕES CORRETAS</div>
+        <div class="contrast-row">
+          <div class="contrast-chip contrast-ok" style="background:#1A3A6B; color:#ffffff;">
+            <span>Texto em Branco</span>
+            <span class="contrast-rating">sobre Azul Marinho</span>
+          </div>
+          <div class="contrast-chip contrast-ok" style="background:#1A3A6B; color:#d4aa3a;">
+            <span>Texto Dourado</span>
+            <span class="contrast-rating">sobre Azul Marinho</span>
+          </div>
+          <div class="contrast-chip contrast-ok" style="background:#ffffff; color:#1A3A6B; border:1px solid #ddd;">
+            <span>Texto Azul</span>
+            <span class="contrast-rating">sobre Branco</span>
+          </div>
+          <div class="contrast-chip contrast-ok" style="background:linear-gradient(135deg,#0f2347,#1A3A6B); color:white;">
+            <span>Branco + Sombra</span>
+            <span class="contrast-rating">sobre Foto/Gradiente</span>
+          </div>
+        </div>
+        <div style="color:rgba(255,255,255,0.6);font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:2px; margin-bottom:4px; margin-top:8px;">✗ COMBINAÇÕES INCORRETAS</div>
+        <div class="contrast-row">
+          <div class="contrast-chip contrast-bad" style="background:#ffffff; color:#f5e642; border:1px solid #ddd;">
+            <span>Amarelo</span>
+            <span class="contrast-rating">sobre Branco</span>
+          </div>
+          <div class="contrast-chip contrast-bad" style="background:#e0e0e0; color:#bbb;">
+            <span>Cinza</span>
+            <span class="contrast-rating">sobre Cinza Claro</span>
+          </div>
+          <div class="contrast-chip contrast-bad" style="background:linear-gradient(90deg,#f44336,#ff9800,#ffeb3b); color:white;">
+            <span>Cores Vibrantes</span>
+            <span class="contrast-rating">sobre Gradiente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CANVA -->
+<section class="section" id="canva">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2>Guia Prático do Canva</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>Etapas para Criar uma Arte</h3>
+
+    <div class="step-flow reveal">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Briefing — Antes de Abrir o Canva</div>
+          <div class="step-desc">Defina: tema bíblico, versículo, data, local, plataforma, emoção desejada e restrições de conteúdo.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Formato Correto</div>
+          <div class="step-desc">Escolha o tamanho exato para a plataforma de destino. Nunca reutilize formatos errados.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Imagem de Fundo + Overlay</div>
+          <div class="step-desc">Selecione imagem com área consistente. Adicione overlay azul marinho (#1A3A6B) a 50-65% de opacidade.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Inserir Textos em Hierarquia</div>
+          <div class="step-desc">Título → Versículo → Informações → Logo → Pregador (se necessário). Nessa ordem de importância e tamanho.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Refinar e Alinhar</div>
+          <div class="step-desc">Use guias automáticas. Verifique hierarquia, espaçamento, cores e posição do logo.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-title">Exportar no Formato Correto</div>
+          <div class="step-desc">PNG para digital, PDF para impressão, MP4 para animações. Sempre alta resolução.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Formatos por Plataforma</h3>
+
+    <div class="format-grid reveal">
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:60px;"></div>
+        <div class="format-name">Instagram Post</div>
+        <div class="format-size">1080 × 1080 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:48px;height:60px;"></div>
+        <div class="format-name">Instagram Retrato</div>
+        <div class="format-size">1080 × 1350 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:34px;height:60px;"></div>
+        <div class="format-name">Stories / Reels</div>
+        <div class="format-size">1080 × 1920 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:32px;"></div>
+        <div class="format-name">Facebook Post</div>
+        <div class="format-size">1200 × 630 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:34px;"></div>
+        <div class="format-name">YouTube Thumbnail</div>
+        <div class="format-size">1280 × 720 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:34px; background:#0f2347;"></div>
+        <div class="format-name">Projeção Culto</div>
+        <div class="format-size">1920 × 1080 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:42px;"></div>
+        <div class="format-name">YouTube Banner</div>
+        <div class="format-size">2560 × 1440 px</div>
+      </div>
+      <div class="format-item">
+        <div class="format-preview" style="width:60px;height:42px; background:#2a5298;"></div>
+        <div class="format-name">Banner Impresso A3</div>
+        <div class="format-size">420 × 297 mm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay tutorial -->
+  <div class="subsection">
+    <h3>Técnica: Overlay Azul sobre Foto</h3>
+    <div class="example-container reveal">
+      <div class="example-label">COMO CRIAR UM OVERLAY PROFISSIONAL NO CANVA</div>
+      <div class="example-canvas" style="gap:20px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="width:140px;height:140px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#8a9b6e,#6b8a9b,#9b7a6b);display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;">
+            🌅
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:6px;font-family:Montserrat,sans-serif;">1. FOTO SEM OVERLAY<br><span style="color:#f44336;">Texto ilegível</span></div>
+        </div>
+        <div style="color:rgba(255,255,255,0.4);font-size:24px;align-self:center;">→</div>
+        <div style="text-align:center;">
+          <div style="width:140px;height:140px;border-radius:8px;overflow:hidden;position:relative;">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#8a9b6e,#6b8a9b,#9b7a6b);display:flex;align-items:center;justify-content:center;font-size:40px;">🌅</div>
+            <div style="position:absolute;inset:0;background:#1A3A6B;opacity:0.6;"></div>
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:6px;font-family:Montserrat,sans-serif;">2. OVERLAY APLICADO<br><span style="color:#f5e642;">Opacidade 60%</span></div>
+        </div>
+        <div style="color:rgba(255,255,255,0.4);font-size:24px;align-self:center;">→</div>
+        <div style="text-align:center;">
+          <div style="width:140px;height:140px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#8a9b6e,#6b8a9b);display:flex;align-items:center;justify-content:center;font-size:40px;">🌅</div>
+            <div style="position:absolute;inset:0;background:#1A3A6B;opacity:0.6;"></div>
+            <div style="position:relative;z-index:2;text-align:center;padding:8px;">
+              <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:14px;color:white;line-height:1.2;">RENOVA-ME</div>
+              <div style="font-size:9px;color:#d4aa3a;margin-top:4px;font-style:italic;">Rm 12:2</div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:6px;font-family:Montserrat,sans-serif;">3. COM TEXTO<br><span style="color:#4CAF50;">Perfeito ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PLATAFORMAS -->
+<section class="section" id="plataformas">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2>Guia por Plataforma</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>Projeção em Culto — Slides</h3>
+    <div class="example-container reveal">
+      <div class="example-label">EXEMPLO DE SLIDE — Letra de Louvor (16:9)</div>
+      <div class="example-canvas" style="background:#111; padding:16px;">
+        <div class="projection-demo" style="width:100%; max-width:640px;">
+          <div class="projection-inner">
+            <div class="proj-lyric">
+              Teu amor não tem fim<br>
+              Sempre me alcança aqui
+            </div>
+            <div class="proj-ref">Estrofe 2 — Verso 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:16px;">
+      <div class="info-box success">
+        <h4>✓ Regras para Projeção</h4>
+        <ul class="styled">
+          <li>Fonte mínima: 60pt</li>
+          <li>Máximo 4 linhas por slide</li>
+          <li>Alto contraste sempre</li>
+          <li>Uma estrofe por slide</li>
+          <li>Referência visível (livro, capítulo)</li>
+        </ul>
+      </div>
+      <div class="info-box danger">
+        <h4>✗ Nunca fazer em slides</h4>
+        <ul class="styled">
+          <li>Fontes decorativas ou manuscritas</li>
+          <li>Texto abaixo de 40pt</li>
+          <li>Mais de 6 linhas por slide</li>
+          <li>Fundo que compete com o texto</li>
+          <li>Animações excessivas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>YouTube — Thumbnail</h3>
+    <div class="example-container reveal">
+      <div class="example-label">THUMBNAIL — 1280 × 720 px</div>
+      <div class="example-canvas" style="background:#111; padding:20px;">
+        <div style="max-width:480px; width:100%; border-radius:8px; overflow:hidden; background:linear-gradient(135deg,#0f2347,#1A3A6B,#2a5298); aspect-ratio:16/9; display:flex; align-items:center; position:relative; padding:24px;">
+          <div style="flex:1;">
+            <div style="font-family:Montserrat,sans-serif;font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Sermão</div>
+            <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(18px,3vw,26px);color:white;line-height:1.1;margin-bottom:8px;">TRANSFORMADOS<br>PELA GRAÇA</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:1px;">Romanos 12:2</div>
+          </div>
+          <div style="position:absolute;right:0;top:0;bottom:0;width:40%;background:linear-gradient(to right, transparent, rgba(0,0,0,0.6));display:flex;align-items:center;justify-content:center;font-size:52px;">👤</div>
+          <div style="position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.4);padding:4px 10px;border-radius:100px;">
+            <div style="font-size:14px;">🕊️</div>
+            <div style="font-family:Montserrat,sans-serif;font-size:10px;color:rgba(255,255,255,0.7);font-weight:600;">AGI Ministry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="section" id="checklist">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2>Checklist de Revisão Final</h2>
+  </div>
+  <p>Clique nos itens para marcá-los como revisados. Só publique quando todos estiverem marcados.</p>
+
+  <div class="grid-2 reveal">
+    <div>
+      <div class="checklist">
+        <div class="checklist-header">Checklist Geral — Qualquer Arte</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">O tema bíblico é o elemento visualmente dominante?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">As cores pertencem à paleta oficial da igreja?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Máximo 2 fontes diferentes (das fontes aprovadas)?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">O logotipo está presente, legível e sem distorção?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">O texto tem contraste suficiente para ser lido?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Há espaço em branco — a arte não está poluída?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Texto revisado ortograficamente em todos os idiomas?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Data, hora e local estão corretos e atualizados?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Formato/dimensão correto para a plataforma?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Arte salva na pasta correta da equipe no Canva?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Arte aprovada pelo líder de mídia (quando necessário)?</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="checklist">
+        <div class="checklist-header">Checklist — Redes Sociais</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">A mensagem é clara para alguém de fora da igreja?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Há uma chamada à ação (endereço, link ou convite)?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Exportado em PNG ou JPG em alta resolução?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Legenda do post preparada junto com a arte?</div>
+        </div>
+      </div>
+      <div class="checklist" style="margin-top:16px;">
+        <div class="checklist-header">Checklist — Projeção em Culto</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Fonte grande o suficiente para leitura à distância (mín. 60pt)?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Cada slide tem no máximo 4 linhas de texto?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Slides testados no equipamento antes do culto?</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Ordem revisada com o responsável pelo culto?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- MULTILÍNGUE -->
+<section class="section" id="multilingue">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2>Guia Multilíngue</h2>
+  </div>
+  <p>A Assembly of God Ireland Ministry opera em três idiomas. Cada arte deve existir em versões separadas por idioma.</p>
+
+  <div class="example-container reveal">
+    <div class="example-label">MESMO EVENTO — TRÊS VERSÕES</div>
+    <div class="example-canvas" style="gap:16px; flex-wrap:wrap; padding:24px;">
+      <div style="flex:1; min-width:160px; background:linear-gradient(160deg,#0f2347,#1A3A6B); border-radius:10px; padding:20px; text-align:center; position:relative;">
+        <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.1);border-radius:4px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.6);font-family:Montserrat,sans-serif;font-weight:700;">_EN</div>
+        <div style="font-size:20px;margin-bottom:8px;">🇬🇧</div>
+        <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;color:white;margin-bottom:6px;">TRANSFORMED<br>BY GRACE</div>
+        <div style="font-style:italic;font-size:12px;color:var(--gold-light);margin-bottom:12px;">"Do not conform to this world" — Rom 12:2</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;">SUNDAY · JUN 15 · 10:30AM</div>
+      </div>
+      <div style="flex:1; min-width:160px; background:linear-gradient(160deg,#0f2347,#1A3A6B); border-radius:10px; padding:20px; text-align:center; position:relative;">
+        <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.1);border-radius:4px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.6);font-family:Montserrat,sans-serif;font-weight:700;">_PT</div>
+        <div style="font-size:20px;margin-bottom:8px;">🇧🇷</div>
+        <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;color:white;margin-bottom:6px;">TRANSFORMADOS<br>PELA GRAÇA</div>
+        <div style="font-style:italic;font-size:12px;color:var(--gold-light);margin-bottom:12px;">"Não vos conformeis com este século" — Rm 12:2</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;">DOMINGO · 15 JUN · 10H30</div>
+      </div>
+      <div style="flex:1; min-width:160px; background:linear-gradient(160deg,#0f2347,#1A3A6B); border-radius:10px; padding:20px; text-align:center; position:relative;">
+        <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.1);border-radius:4px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.6);font-family:Montserrat,sans-serif;font-weight:700;">_ES</div>
+        <div style="font-size:20px;margin-bottom:8px;">🇪🇸</div>
+        <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;color:white;margin-bottom:6px;">TRANSFORMADOS<br>POR LA GRACIA</div>
+        <div style="font-style:italic;font-size:12px;color:var(--gold-light);margin-bottom:12px;">"No os conforméis a este siglo" — Rom 12:2</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;">DOMINGO · 15 JUN · 10:30</div>
+      </div>
+    </div>
+  </div>
+
+  <table class="reveal">
+    <thead>
+      <tr>
+        <th>🇬🇧 Inglês</th>
+        <th>🇧🇷 Português</th>
+        <th>🇪🇸 Espanhol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Sunday Service</td><td>Culto de Domingo</td><td>Servicio Dominical</td></tr>
+      <tr><td>Join Us</td><td>Venha Conosco</td><td>Únete a Nosotros</td></tr>
+      <tr><td>Bible Study</td><td>Estudo Bíblico</td><td>Estudio Bíblico</td></tr>
+      <tr><td>Youth Night</td><td>Noite da Juventude</td><td>Noche de Jóvenes</td></tr>
+      <tr><td>Prayer Meeting</td><td>Reunião de Oração</td><td>Reunión de Oración</td></tr>
+      <tr><td>All are Welcome</td><td>Todos são Bem-vindos</td><td>Todos son Bienvenidos</td></tr>
+      <tr><td>Place of Transformation</td><td>Lugar de Transformação</td><td>Lugar de Transformación</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="section" id="recursos">
+  <div class="content-wrap">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2>Recursos e Aprovação</h2>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;color:var(--gold);margin-bottom:16px; padding-left:12px; border-left:4px solid var(--gold);">Links Oficiais</h3>
+      <table>
+        <thead><tr><th>Recurso</th><th>Acesso</th></tr></thead>
+        <tbody>
+          <tr><td>Canva da Igreja</td><td>Solicite ao líder de mídia</td></tr>
+          <tr><td>Google Fonts</td><td>fonts.google.com</td></tr>
+          <tr><td>Unsplash</td><td>unsplash.com</td></tr>
+          <tr><td>Pexels</td><td>pexels.com</td></tr>
+          <tr><td>Contraste</td><td>contrast-ratio.com</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;color:var(--gold);margin-bottom:16px; padding-left:12px; border-left:4px solid var(--gold);">Fluxo de Aprovação</h3>
+      <table>
+        <thead><tr><th>Situação</th><th>Aprovação</th></tr></thead>
+        <tbody>
+          <tr><td>Post regular</td><td>Líder de mídia</td></tr>
+          <tr><td>Evento especial</td><td>Líder + Pastor</td></tr>
+          <tr><td>Todas as congregações</td><td>Liderança central</td></tr>
+          <tr><td>Imagem de terceiros</td><td>Verificar direitos</td></tr>
+          <tr><td>YouTube</td><td>Resp. transmissão</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="verse-box" style="margin-top:40px; text-align:center;">
+    "Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens."
+    <span class="verse-ref" style="text-align:center;">Colossenses 3:23</span>
+  </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Assembly of God Ireland Ministry</strong><br>
+  Departamento de Mídia — Dublin, Irlanda — Versão 1.0 · 2025<br>
+  <span style="font-size:11px; opacity:0.5; margin-top:8px; display:block;">Uma Igreja, Uma Família, Lugar de Transformação</span>
+</div>
+
+</main>
+
+<script>
+// Checklist interativo
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  const box = item.querySelector('.check-box');
+  if (item.classList.contains('checked')) {
+    box.textContent = '✓';
+  } else {
+    box.textContent = '';
+  }
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Scrollspy nav
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.sidenav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
